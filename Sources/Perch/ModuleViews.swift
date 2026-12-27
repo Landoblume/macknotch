@@ -163,7 +163,7 @@ struct CalendarView: View {
 
     @ViewBuilder
     private func agenda(at now: Date) -> some View {
-        let upcoming = Agenda.upcoming(calendar.events, now: now, limit: 4)
+        let upcoming = Agenda.upcoming(calendar.events, now: now, limit: 4, due: calendar.dueEvent)
         if upcoming.isEmpty {
             Placeholder(symbol: "checkmark.circle", text: "Nothing else today or tomorrow.")
         } else {

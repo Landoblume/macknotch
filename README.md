@@ -64,7 +64,8 @@ Perch shows every calendar that macOS knows. For Outlook, open **System Settings
 
 Events with a Teams, Zoom, Google Meet, or Webex link get a **Join** button. The closed notch
 shows such a meeting from 10 minutes before it starts until 5 minutes after, or until you join.
-Opening the notch then goes to the calendar, once for each meeting.
+Opening the notch then goes to the calendar, once for each meeting. Canceled and declined events
+are left out.
 
 ## Claude Code
 

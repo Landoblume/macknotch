@@ -9,8 +9,16 @@ import PerchCore
 final class CalendarStore {
     private(set) var access: Access = .notAsked
     private(set) var events: [AgendaEvent] = []
-    /// Meetings joined from here, which need no more reminding.
-    private(set) var joined: Set<String> = []
+    /// The keys of meetings joined from here, which need no more reminding.
+    private var joined: Set<String> = []
+
+    /// The event to remind of now, if any.
+    var dueEvent: AgendaEvent? { LiveActivity.dueEvent(in: reminders, now: Date()) }
+
+    /// The events that the closed notch may show.
+    var reminders: [AgendaEvent] {
+        events.filter { event in !(event.meetingKey.map(joined.contains) ?? false) }
+    }
 
     @ObservationIgnored private let store = EKEventStore()
 
@@ -45,6 +53,10 @@ final class CalendarStore {
         let today = Calendar.current.startOfDay(for: Date())
         guard let end = Calendar.current.date(byAdding: .day, value: 2, to: today) else { return }
         events = store.events(matching: store.predicateForEvents(withStart: today, end: end, calendars: nil))
+            .filter { event in
+                let isDeclined = event.attendees?.contains { $0.isCurrentUser && $0.participantStatus == .declined }
+                return event.status != .canceled && isDeclined != true
+            }
             .map { event in
                 AgendaEvent(
                     // Repeats of one event share an identifier, so the start time tells them apart.
@@ -59,8 +71,9 @@ final class CalendarStore {
     }
 
     func join(_ event: AgendaEvent) {
-        guard let url = event.joinURL, NSWorkspace.shared.open(url) else { return }
-        joined.insert(event.id)
+        guard let url = event.joinURL, NSWorkspace.shared.open(url), let key = event.meetingKey else { return }
+        // Opening the link long before the meeting is no reason to skip its reminder.
+        if event.start.timeIntervalSinceNow <= LiveActivity.eventLeadTime { joined.insert(key) }
     }
 }
 

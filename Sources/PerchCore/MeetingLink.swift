@@ -10,8 +10,10 @@ public enum MeetingLink {
         for text in texts {
             guard let text = text?.replacingOccurrences(of: "&amp;", with: "&") else { continue }
             var rest = text[...]
-            while let range = rest.range(of: #"https://[^\s<>"']+"#, options: [.regularExpression, .caseInsensitive]) {
-                let link = rest[range].trimmingCharacters(in: CharacterSet(charactersIn: ".,;:!)]}"))
+            // Brackets and letters outside ASCII end a link, because text can follow it without a space.
+            let pattern = #"https://[A-Za-z0-9._~:/?#@!$&+,;=%-]+"#
+            while let range = rest.range(of: pattern, options: [.regularExpression, .caseInsensitive]) {
+                let link = rest[range].trimmingCharacters(in: CharacterSet(charactersIn: ".,;:!"))
                 if let url = URL(string: link).map(unwrapped), isJoinPage(url) { return url }
                 rest = rest[range.upperBound...]
             }

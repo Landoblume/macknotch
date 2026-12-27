@@ -35,6 +35,15 @@ final class MeetingTests: XCTestCase {
         XCTAssertEqual(link("https://acme.webex.com/acme/j.php?MTID=m1"), "https://acme.webex.com/acme/j.php?MTID=m1")
     }
 
+    func testStopsWhereTextFollowsWithoutSpace() {
+        for text in [
+            "参加: https://zoom.us/j/123。", "https://zoom.us/j/123を開く", "[https://zoom.us/j/123](https://zoom.us/j/123)",
+            "[Join](https://zoom.us/j/123), or call", "'https://zoom.us/j/123'", "**https://zoom.us/j/123**",
+        ] {
+            XCTAssertEqual(link(text), "https://zoom.us/j/123", text)
+        }
+    }
+
     func testIgnoresLookalikes() {
         for text in [
             "https://teams.microsoft.com.evil.example/meet/1", "https://evilzoom.us/j/1", "http://zoom.us/j/1",
@@ -59,5 +68,37 @@ final class MeetingTests: XCTestCase {
         XCTAssertTrue(shows(-4, online: true))
         XCTAssertFalse(shows(-6, online: true))
         XCTAssertFalse(shows(-1, online: false))
+    }
+
+    private let now = Date(timeIntervalSince1970: 1_767_650_400)
+
+    private func event(_ id: String, in minutes: Double, online: Bool = false) -> AgendaEvent {
+        let start = now + minutes * 60
+        return AgendaEvent(
+            id: id, title: id, start: start, end: start + 3600,
+            joinURL: online ? URL(string: "https://zoom.us/j/1") : nil
+        )
+    }
+
+    func testStartedMeetingMakesWayForNextEvent() {
+        let started = event("started", in: -3, online: true)
+        XCTAssertEqual(LiveActivity.dueEvent(in: [started, event("next", in: 2)], now: now)?.id, "next")
+        XCTAssertEqual(LiveActivity.dueEvent(in: [started, event("next", in: 9)], now: now)?.id, "started")
+    }
+
+    func testDueEventAlwaysHasAPlace() {
+        let running = (1...4).map { event("running \($0)", in: Double($0) - 50) }
+        let due = event("due", in: 5, online: true)
+        let listed = Agenda.upcoming(running + [due], now: now, limit: 4, due: due).map(\.id)
+        XCTAssertEqual(listed, ["running 1", "running 2", "running 3", "due"])
+        XCTAssertEqual(Agenda.upcoming(running + [due], now: now, limit: 1, due: due), [due])
+        XCTAssertEqual(Agenda.upcoming([due], now: now, limit: 4, due: due), [due])
+        XCTAssertEqual(Agenda.upcoming(running, now: now, limit: 1, due: nil).map(\.id), ["running 1"])
+    }
+
+    func testCopiesOfOneMeetingShareAKey() {
+        XCTAssertEqual(event("work", in: 5, online: true).meetingKey, event("shared", in: 5, online: true).meetingKey)
+        XCTAssertNotEqual(event("a", in: 5, online: true).meetingKey, event("a", in: 65, online: true).meetingKey)
+        XCTAssertNil(event("a", in: 5).meetingKey)
     }
 }

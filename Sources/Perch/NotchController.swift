@@ -80,7 +80,7 @@ final class NotchController {
         if isOpen {
             shrinkTask?.cancel()
             panel.setFrame(state.geometry.windowFrame(for: state.geometry.openSize), display: true)
-            model.notchWillOpen()
+            model.notchWillOpen(showsModule: state.overlay == nil)
             startWatchingPointer()
         } else if panel.isKeyWindow {
             // Hiding is the only way to hand the keyboard back to the app the user was in.

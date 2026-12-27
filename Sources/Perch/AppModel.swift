@@ -165,15 +165,15 @@ final class AppModel {
             approval: modules.enabled.contains(.agents) ? approvals.requests.first : nil,
             notice: notice,
             timer: modules.enabled.contains(.timer) ? timer.timer : nil,
-            events: modules.enabled.contains(.calendar)
-                ? calendar.events.filter { !calendar.joined.contains($0.id) } : [],
+            events: modules.enabled.contains(.calendar) ? calendar.reminders : [],
             media: modules.enabled.contains(.media) ? media.nowPlaying : nil,
             now: now
         )
     }
 
-    /// Updates what may have changed while the notch was closed.
-    func notchWillOpen() {
+    /// Updates what may have changed while the notch was closed. Tiles for dragging can cover
+    /// the module.
+    func notchWillOpen(showsModule: Bool) {
         media.refresh()
         calendar.refresh()
         tasks.refresh()
@@ -181,9 +181,9 @@ final class AppModel {
         now = Date()
         if !approvals.requests.isEmpty {
             modules.select(.agents)
-        } else if case .event(let event) = activity, event.joinURL != nil, event.id != offeredMeeting {
+        } else if showsModule, case .event(let event) = activity, let key = event.meetingKey, key != offeredMeeting {
             // Only once for each meeting, so that the user can still go elsewhere.
-            offeredMeeting = event.id
+            offeredMeeting = key
             modules.select(.calendar)
         }
     }

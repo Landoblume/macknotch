@@ -59,7 +59,9 @@ struct DashboardView: View {
             TimelineView(.periodic(from: .now, by: 30)) { context in
                 if model.calendar.access != .granted {
                     Button("Connect Calendar") { model.modules.select(.calendar) }
-                } else if let event = Agenda.upcoming(model.calendar.events, now: context.date, limit: 1).first {
+                } else if let event = Agenda.upcoming(
+                    model.calendar.events, now: context.date, limit: 1, due: model.calendar.dueEvent
+                ).first {
                     VStack(alignment: .leading) {
                         Text(event.title).fontWeight(.semibold).lineLimit(1)
                         Text(Agenda.relativeLabel(for: event, now: context.date))

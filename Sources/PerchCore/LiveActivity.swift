@@ -22,15 +22,20 @@ public enum LiveActivity: Equatable, Sendable {
         if let approval { return .approval(project: approval.project) }
         if let notice { return notice }
         if let timer, timer.isRunning { return .timer(timer) }
-        let soon = events
+        if let event = dueEvent(in: events, now: now) { return .event(event) }
+        if let media, media.isPlaying { return .media(media) }
+        return nil
+    }
+
+    /// The event to remind of: the one whose start is closest, so that a meeting that has
+    /// started makes way for the next event.
+    public static func dueEvent(in events: [AgendaEvent], now: Date) -> AgendaEvent? {
+        events
             .filter { event in
                 let wait = event.start.timeIntervalSince(now)
                 let isStillShown = wait > 0 || (event.joinURL != nil && wait > -meetingGraceTime && event.end > now)
                 return !event.isAllDay && wait <= eventLeadTime && isStillShown
             }
-            .min { $0.start < $1.start }
-        if let soon { return .event(soon) }
-        if let media, media.isPlaying { return .media(media) }
-        return nil
+            .min { abs($0.start.timeIntervalSince(now)) < abs($1.start.timeIntervalSince(now)) }
     }
 }
