@@ -24,6 +24,14 @@ enum Snapshots {
             state.isOpen = false
             approval(model)
         }
+        try scene("closed-meeting", in: folder) { model, state in
+            state.isOpen = false
+            let start = Date().addingTimeInterval(4 * 60)
+            model.calendar.showSample([AgendaEvent(
+                id: "1", title: "Team standup", start: start, end: start.addingTimeInterval(1800),
+                joinURL: URL(string: "https://teams.microsoft.com/meet/1")
+            )], access: .granted)
+        }
         try scene("approval", in: folder) { model, _ in
             approval(model)
             model.modules.select(.agents)
@@ -80,13 +88,16 @@ enum Snapshots {
         model.media.showSample(track)
         model.lyrics.lyrics = Lyrics(lrc: "[00:00.00]A line of sample lyrics")
 
-        func event(_ title: String, inMinutes minutes: Double) -> AgendaEvent {
+        func event(_ title: String, inMinutes minutes: Double, isOnline: Bool = false) -> AgendaEvent {
             let start = now.addingTimeInterval(minutes * 60)
-            return AgendaEvent(id: title, title: title, start: start, end: start.addingTimeInterval(1800))
+            return AgendaEvent(
+                id: title, title: title, start: start, end: start.addingTimeInterval(1800),
+                joinURL: isOnline ? URL(string: "https://teams.microsoft.com/meet/1") : nil
+            )
         }
         model.calendar.showSample([
-            event("Team standup", inMinutes: -5),
-            event("Design review", inMinutes: 40),
+            event("Team standup", inMinutes: -8, isOnline: true),
+            event("Design review", inMinutes: 40, isOnline: true),
             event("Lunch with Sam", inMinutes: 95),
         ], access: .granted)
 

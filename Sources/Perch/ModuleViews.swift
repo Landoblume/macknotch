@@ -163,7 +163,7 @@ struct CalendarView: View {
 
     @ViewBuilder
     private func agenda(at now: Date) -> some View {
-        let upcoming = Agenda.upcoming(calendar.events, now: now, limit: 4)
+        let upcoming = Agenda.upcoming(calendar.events, now: now, limit: 4, due: calendar.dueEvent)
         if upcoming.isEmpty {
             Placeholder(symbol: "checkmark.circle", text: "Nothing else today or tomorrow.")
         } else {
@@ -182,8 +182,23 @@ struct CalendarView: View {
             Text(event.title).foregroundStyle(.white).lineLimit(1)
             Spacer()
             Text(Agenda.relativeLabel(for: event, now: now)).foregroundStyle(.white.opacity(0.7))
+            JoinButton(event: event, calendar: calendar)
         }
         .frame(height: 28)
+    }
+}
+
+/// Opens the event's online meeting. Shows nothing for events without one.
+struct JoinButton: View {
+    let event: AgendaEvent
+    let calendar: CalendarStore
+
+    var body: some View {
+        if event.joinURL != nil {
+            Button("Join") { calendar.join(event) }
+                .help(event.joinURL?.host ?? "")
+                .accessibilityLabel("Join \(event.title)")
+        }
     }
 }
 

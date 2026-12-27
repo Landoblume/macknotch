@@ -10,6 +10,17 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 swift run Perch --snapshots "$OUT"
 
+# The app's icon as macOS shows it.
+swift - "$PWD/build/Perch.app" "$OUT/icon.png" <<'SWIFT'
+import AppKit
+
+let icon = NSWorkspace.shared.icon(forFile: CommandLine.arguments[1])
+var box = NSRect(x: 0, y: 0, width: 512, height: 512)
+let image = icon.cgImage(forProposedRect: &box, context: nil, hints: nil)!
+try NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!
+    .write(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+SWIFT
+
 INPUT="$(mktemp -d)/input.swift"
 cat > "$INPUT" <<'SWIFT'
 import CoreGraphics

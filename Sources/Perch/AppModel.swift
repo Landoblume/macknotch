@@ -75,6 +75,7 @@ final class AppModel {
     @ObservationIgnored private let mediaKeys = MediaKeys()
     @ObservationIgnored private var dueProfile: UUID?
     @ObservationIgnored private var ticks = 0
+    @ObservationIgnored private var offeredMeeting: String?
 
     init(isPreview: Bool = false) {
         self.isPreview = isPreview
@@ -164,20 +165,27 @@ final class AppModel {
             approval: modules.enabled.contains(.agents) ? approvals.requests.first : nil,
             notice: notice,
             timer: modules.enabled.contains(.timer) ? timer.timer : nil,
-            events: modules.enabled.contains(.calendar) ? calendar.events : [],
+            events: modules.enabled.contains(.calendar) ? calendar.reminders : [],
             media: modules.enabled.contains(.media) ? media.nowPlaying : nil,
             now: now
         )
     }
 
-    /// Updates what may have changed while the notch was closed.
-    func notchWillOpen() {
+    /// Updates what may have changed while the notch was closed. Tiles for dragging can cover
+    /// the module.
+    func notchWillOpen(showsModule: Bool) {
         media.refresh()
         calendar.refresh()
         tasks.refresh()
         shelf.removeMissing()
         now = Date()
-        if !approvals.requests.isEmpty { modules.select(.agents) }
+        if !approvals.requests.isEmpty {
+            modules.select(.agents)
+        } else if showsModule, case .event(let event) = activity, let key = event.meetingKey, key != offeredMeeting {
+            // Only once for each meeting, so that the user can still go elsewhere.
+            offeredMeeting = key
+            modules.select(.calendar)
+        }
     }
 
     func showNotice(symbol: String, text: String, seconds: Double = 2) {

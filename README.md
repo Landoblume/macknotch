@@ -1,3 +1,5 @@
+<img src="Icon/Perch.png" width="128" alt="">
+
 # Perch
 
 A small Mac app that turns the notch into something useful. Hover over the notch to open it.
@@ -8,7 +10,7 @@ A small Mac app that turns the notch into something useful. Hover over the notch
 |---|---|
 | Dashboard | Now playing, next event, weather, favorite apps, quick toggles |
 | Media | Control Spotify and Apple Music, with optional lyrics |
-| Calendar, Day Progress | What is next, and how much of today is left |
+| Calendar, Day Progress | What is next, a button to [join online meetings](#outlook-and-online-meetings), and how much of today is left |
 | Tasks | Your Reminders: see, add, complete |
 | Notes | Quick notes |
 | Focus Timer | Work and break sessions |
@@ -49,11 +51,21 @@ scripts/build-app.sh
 open build/Perch.app
 ```
 
-To quit, use the Perch icon in the menu bar.
+To quit, use the bird in the menu bar.
 
 macOS asks for permission the first time you use a module that needs it. The default build is
 signed for your Mac only, so macOS may ask again after a rebuild. To avoid that, set
 `SIGN_IDENTITY` to the name of a signing certificate.
+
+## Outlook and online meetings
+
+Perch shows every calendar that macOS knows. For Outlook, open **System Settings**, then
+**Internet Accounts**, add your **Microsoft Exchange** account, and turn on **Calendars**.
+
+Events with a Teams, Zoom, Google Meet, or Webex link get a **Join** button. The closed notch
+shows such a meeting from 10 minutes before it starts until 5 minutes after, or until you join.
+Opening the notch then goes to the calendar, once for each meeting. Canceled and declined events
+are left out.
 
 ## Claude Code
 

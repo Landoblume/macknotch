@@ -126,6 +126,8 @@
 "Install Ollama, download a model, and leave it running." = "Ollamaをインストールし、モデルをダウンロードして起動しておいてください。";
 "Italian" = "イタリア語";
 "Japanese" = "日本語";
+"Join" = "参加";
+"Join %@" = "%@に参加";
 "Jot something down." = "何か書き留めましょう。";
 "Keep Mac awake" = "Macをスリープさせない";
 "Keep open" = "開いたままにする";

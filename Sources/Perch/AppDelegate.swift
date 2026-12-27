@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func installMenus() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(
-            systemSymbolName: "rectangle.topthird.inset.filled", accessibilityDescription: AppInfo.name
+            systemSymbolName: "bird.fill", accessibilityDescription: AppInfo.name
         )
         let menu = NSMenu()
         let settings = NSMenuItem(title: localized("Settings…"), action: #selector(showSettings), keyEquivalent: ",")
