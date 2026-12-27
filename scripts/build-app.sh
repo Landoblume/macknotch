@@ -24,6 +24,8 @@ APP="build/$NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release ${FLAGS[@]+"${FLAGS[@]}"} --show-bin-path)/$NAME" "$APP/Contents/MacOS/$NAME"
+# Made from the drawings beside it. Perch-small.svg is for 32 pixels and less.
+cp Icon/Perch.icns "$APP/Contents/Resources/"
 if [ -d Languages ]; then cp -R Languages/ "$APP/Contents/Resources/"; fi
 
 cat > "$APP/Contents/Info.plist" <<PLIST
@@ -34,6 +36,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleName</key><string>$NAME</string>
     <key>CFBundleExecutable</key><string>$NAME</string>
+    <key>CFBundleIconFile</key><string>Perch</string>
     <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>

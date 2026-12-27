@@ -1,3 +1,5 @@
+<img src="Icon/Perch.png" width="128" alt="">
+
 # Perch
 
 A small Mac app that turns the notch into something useful. Hover over the notch to open it.
@@ -49,7 +51,7 @@ scripts/build-app.sh
 open build/Perch.app
 ```
 
-To quit, use the Perch icon in the menu bar.
+To quit, use the bird in the menu bar.
 
 macOS asks for permission the first time you use a module that needs it. The default build is
 signed for your Mac only, so macOS may ask again after a rebuild. To avoid that, set

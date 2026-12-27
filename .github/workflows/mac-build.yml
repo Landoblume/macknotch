@@ -5,6 +5,7 @@ on:
     paths:
       - "Sources/**"
       - "Tests/**"
+      - "Icon/**"
       - "Languages/**"
       - "scripts/**"
       - "Package.swift"
@@ -34,6 +35,7 @@ jobs:
         run: |
           plutil -lint build/Perch.app/Contents/Info.plist
           codesign --verify --strict build/Perch.app
+          iconutil -c iconset -o "$RUNNER_TEMP/Perch.iconset" build/Perch.app/Contents/Resources/Perch.icns
       - name: Check translations
         run: python3 scripts/check-translations.py "$RUNNER_TEMP/strings"
       - name: Take UI screenshots
