@@ -6,13 +6,16 @@ public struct AgendaEvent: Equatable, Identifiable, Sendable {
     public var start: Date
     public var end: Date
     public var isAllDay: Bool
+    /// Joins the online meeting, if the event has one.
+    public var joinURL: URL?
 
-    public init(id: String, title: String, start: Date, end: Date, isAllDay: Bool = false) {
+    public init(id: String, title: String, start: Date, end: Date, isAllDay: Bool = false, joinURL: URL? = nil) {
         self.id = id
         self.title = title
         self.start = start
         self.end = end
         self.isAllDay = isAllDay
+        self.joinURL = joinURL
     }
 }
 

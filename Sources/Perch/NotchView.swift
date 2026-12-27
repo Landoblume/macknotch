@@ -56,7 +56,7 @@ private struct LiveStrip: View {
         case .approval: Image(systemName: "hand.raised.fill").foregroundStyle(.orange)
         case .notice(let symbol, _): Image(systemName: symbol)
         case .timer(let timer): Image(systemName: timer.session == .work ? "timer" : "cup.and.saucer.fill")
-        case .event: Image(systemName: "calendar")
+        case .event(let event): Image(systemName: event.joinURL == nil ? "calendar" : "video.fill")
         case .media(let track): Artwork(url: track.artworkURL, cornerRadius: 4).frame(width: 20, height: 20)
         }
     }
@@ -66,7 +66,12 @@ private struct LiveStrip: View {
         case .approval: Text("Allow?")
         case .notice(_, let text): Text(text)
         case .timer(let timer): Text(playbackTime(timer.remaining(at: now)))
-        case .event(let event): Text("\(max(1, Int((event.start.timeIntervalSince(now) / 60).rounded(.up)))) min")
+        case .event(let event):
+            if event.start > now {
+                Text("\(Int((event.start.timeIntervalSince(now) / 60).rounded(.up))) min")
+            } else {
+                Text("Now")
+            }
         case .media:
             // The animation dims parts of the icon, so a still copy behind it keeps it readable.
             ZStack {

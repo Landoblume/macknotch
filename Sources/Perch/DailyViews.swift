@@ -64,6 +64,7 @@ struct DashboardView: View {
                         Text(event.title).fontWeight(.semibold).lineLimit(1)
                         Text(Agenda.relativeLabel(for: event, now: context.date))
                             .font(.caption).foregroundStyle(.secondary)
+                        JoinButton(event: event, calendar: model.calendar)
                     }
                 } else {
                     Text("Nothing coming up").foregroundStyle(.secondary)

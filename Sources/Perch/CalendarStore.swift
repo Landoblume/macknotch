@@ -1,3 +1,4 @@
+import AppKit
 import EventKit
 import Observation
 import PerchCore
@@ -8,6 +9,8 @@ import PerchCore
 final class CalendarStore {
     private(set) var access: Access = .notAsked
     private(set) var events: [AgendaEvent] = []
+    /// Meetings joined from here, which need no more reminding.
+    private(set) var joined: Set<String> = []
 
     @ObservationIgnored private let store = EKEventStore()
 
@@ -49,9 +52,15 @@ final class CalendarStore {
                     title: event.title ?? "Untitled",
                     start: event.startDate,
                     end: event.endDate,
-                    isAllDay: event.isAllDay
+                    isAllDay: event.isAllDay,
+                    joinURL: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes])
                 )
             }
+    }
+
+    func join(_ event: AgendaEvent) {
+        guard let url = event.joinURL, NSWorkspace.shared.open(url) else { return }
+        joined.insert(event.id)
     }
 }
 

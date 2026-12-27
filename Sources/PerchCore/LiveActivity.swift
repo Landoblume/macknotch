@@ -12,6 +12,8 @@ public enum LiveActivity: Equatable, Sendable {
 
     /// How soon before it starts an event appears.
     public static let eventLeadTime: TimeInterval = 10 * 60
+    /// How long after it starts an online meeting stays, for joining late.
+    public static let meetingGraceTime: TimeInterval = 5 * 60
 
     public static func current(
         approval: ApprovalRequest? = nil, notice: LiveActivity?, timer: FocusTimer?, events: [AgendaEvent],
@@ -21,7 +23,11 @@ public enum LiveActivity: Equatable, Sendable {
         if let notice { return notice }
         if let timer, timer.isRunning { return .timer(timer) }
         let soon = events
-            .filter { !$0.isAllDay && $0.start > now && $0.start.timeIntervalSince(now) <= eventLeadTime }
+            .filter { event in
+                let wait = event.start.timeIntervalSince(now)
+                let isStillShown = wait > 0 || (event.joinURL != nil && wait > -meetingGraceTime && event.end > now)
+                return !event.isAllDay && wait <= eventLeadTime && isStillShown
+            }
             .min { $0.start < $1.start }
         if let soon { return .event(soon) }
         if let media, media.isPlaying { return .media(media) }
