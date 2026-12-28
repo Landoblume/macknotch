@@ -21,6 +21,8 @@ final class CalendarStore {
     }
 
     @ObservationIgnored private let store = EKEventStore()
+    /// The user's answer to the permission prompt, if it was shown since launch.
+    @ObservationIgnored private var answer: Access?
 
     func start() {
         NotificationCenter.default.addObserver(
@@ -39,13 +41,18 @@ final class CalendarStore {
 
     /// Shows the macOS permission prompt. Only called when the user asks to connect.
     func requestAccess() {
-        store.requestFullAccessToEvents { [weak self] _, _ in
-            Task { @MainActor in self?.refresh() }
+        store.requestFullAccessToEvents { [weak self] isGranted, _ in
+            Task { @MainActor in
+                self?.answer = isGranted ? .granted : .denied
+                // It was opened without access, so it has to load the calendars again.
+                self?.store.reset()
+                self?.refresh()
+            }
         }
     }
 
     func refresh() {
-        access = Access(EKEventStore.authorizationStatus(for: .event))
+        access = Access(EKEventStore.authorizationStatus(for: .event), answer: answer)
         guard access == .granted else {
             events = []
             return
@@ -78,10 +85,12 @@ final class CalendarStore {
 }
 
 extension Access {
-    init(_ status: EKAuthorizationStatus) {
+    /// macOS can keep reporting "not determined" until the app restarts, even after the user
+    /// answered the prompt. Then the answer counts.
+    init(_ status: EKAuthorizationStatus, answer: Access?) {
         self = switch status {
         case .fullAccess: .granted
-        case .notDetermined: .notAsked
+        case .notDetermined: answer ?? .notAsked
         default: .denied
         }
     }

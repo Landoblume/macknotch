@@ -17,6 +17,8 @@ final class TasksStore {
     var message: String?
 
     @ObservationIgnored private let store = EKEventStore()
+    /// The user's answer to the permission prompt, if it was shown since launch.
+    @ObservationIgnored private var answer: Access?
 
     func start() {
         NotificationCenter.default.addObserver(
@@ -28,13 +30,18 @@ final class TasksStore {
     }
 
     func requestAccess() {
-        store.requestFullAccessToReminders { [weak self] _, _ in
-            Task { @MainActor in self?.refresh() }
+        store.requestFullAccessToReminders { [weak self] isGranted, _ in
+            Task { @MainActor in
+                self?.answer = isGranted ? .granted : .denied
+                // It was opened without access, so it has to load the lists again.
+                self?.store.reset()
+                self?.refresh()
+            }
         }
     }
 
     func refresh() {
-        access = Access(EKEventStore.authorizationStatus(for: .reminder))
+        access = Access(EKEventStore.authorizationStatus(for: .reminder), answer: answer)
         guard access == .granted else { return }
         let open = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
         store.fetchReminders(matching: open) { [weak self] reminders in
