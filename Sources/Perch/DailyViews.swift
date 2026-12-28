@@ -6,17 +6,18 @@ import SwiftUI
 
 struct DashboardView: View {
     let model: AppModel
+    @Environment(\.accent) private var accent
 
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
-                nowPlaying.card()
-                nextEvent.card()
-                weather.card()
+                nowPlaying.card().reveal(after: 0.06)
+                nextEvent.card().reveal(after: 0.1)
+                weather.card().reveal(after: 0.14)
             }
             HStack(spacing: 10) {
-                launcher.card()
-                toggles.card().frame(width: 216)
+                launcher.card().reveal(after: 0.18)
+                toggles.card().frame(width: 216).reveal(after: 0.22)
             }
             .frame(height: 58)
         }
@@ -138,7 +139,7 @@ struct DashboardView: View {
             Image(systemName: symbol)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .foregroundStyle(isOn ? .black : .white)
-                .background(.white.opacity(isOn ? 0.95 : 0.12), in: RoundedRectangle(cornerRadius: 8))
+                .background(isOn ? (accent ?? .white).opacity(0.95) : .white.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
         .help(label)
@@ -151,6 +152,7 @@ struct DashboardView: View {
 
 struct DayView: View {
     let model: AppModel
+    @Environment(\.accent) private var accent
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -194,7 +196,7 @@ struct DayView: View {
                 let from = max(0, event.start.timeIntervalSince(start) / length)
                 let to = min(1, event.end.timeIntervalSince(start) / length)
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(.blue)
+                    .fill(accent ?? .blue)
                     .frame(width: max(4, width * (to - from)), height: 26)
                     .offset(x: width * from, y: 9)
                     .help(event.title)
@@ -543,6 +545,7 @@ private struct BreathingView: View {
 
 struct ScreenTimeView: View {
     let usage: UsageStore
+    @Environment(\.accent) private var accent
 
     var body: some View {
         if !usage.isEnabled {
@@ -562,7 +565,7 @@ struct ScreenTimeView: View {
                 ForEach(top, id: \.app) { entry in
                     HStack {
                         Text(entry.app).lineLimit(1).frame(width: 150, alignment: .leading)
-                        ProgressBar(value: entry.seconds / max(1, top.first?.seconds ?? 1), color: .blue, label: "\(entry.app)")
+                        ProgressBar(value: entry.seconds / max(1, top.first?.seconds ?? 1), color: accent ?? .blue, label: "\(entry.app)")
                         Text(durationText(entry.seconds)).foregroundStyle(.secondary).frame(width: 110, alignment: .trailing)
                     }
                 }

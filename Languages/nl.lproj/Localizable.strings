@@ -50,6 +50,7 @@
 "Breathe out" = "Adem uit";
 "Calendar" = "Agenda";
 "Cancel" = "Annuleer";
+"Candy" = "Snoep";
 "Case" = "Oplaadcase";
 "Center third" = "Middelste derde";
 "Chat" = "Chat";
@@ -61,6 +62,7 @@
 "Choose a city" = "Kies een stad";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "Kies het tekstbestand dat je iPhone-opdracht in iCloud Drive bewaart.";
 "City" = "Stad";
+"Classic" = "Klassiek";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code gaf geen antwoord.";
 "Claude Code sessions from the last day show up here." = "Claude Code-sessies van de afgelopen dag verschijnen hier.";
@@ -75,6 +77,8 @@
 "Close Window" = "Sluit venster";
 "Cloudy" = "Bewolkt";
 "Code Reviews" = "Codereviews";
+"Color" = "Kleur";
+"Color Theme" = "Kleurthema";
 "Complete %@" = "Voltooi %@";
 "Connect" = "Verbind";
 "Connect Calendar" = "Verbind agenda";
@@ -85,6 +89,7 @@
 "Copy" = "Kopieer";
 "Copy again" = "Kopieer opnieuw";
 "Could not change this: %@" = "Wijzigen is niet gelukt: %@";
+"Custom" = "Eigen";
 "Cut" = "Knip";
 "Dark mode" = "Donkere modus";
 "Dashboard" = "Overzicht";
@@ -109,6 +114,7 @@
 "Focus %lld min" = "Focus %lld min";
 "Focus Timer" = "Focustimer";
 "Fog" = "Mist";
+"Forest" = "Bos";
 "French" = "Frans";
 "From" = "Van";
 "General" = "Algemeen";
@@ -117,6 +123,7 @@
 "Get Ollama" = "Download Ollama";
 "Get Version %@" = "Download versie %@";
 "Give the token read access only. It is kept in your keychain." = "Geef het token alleen leestoegang. Het wordt in je sleutelhanger bewaard.";
+"Grape" = "Druif";
 "Health" = "Gezondheid";
 "Humidity %lld%%  Wind %lld %@" = "Vochtigheid %lld%%  Wind %lld %@";
 "In %@ days" = "Over %@ dagen";
@@ -176,6 +183,7 @@
 "Notifications" = "Meldingen";
 "Now" = "Nu";
 "Now playing" = "Speelt nu";
+"Ocean" = "Oceaan";
 "Open System Settings" = "Open Systeeminstellingen";
 "Open at login" = "Open bij inloggen";
 "Open in a window" = "Open in een venster";
@@ -248,6 +256,7 @@
 "Stop Answering Here" = "Niet meer hier beantwoorden";
 "Stop Tracking" = "Stop bijhouden";
 "Storage" = "Opslag";
+"Sunset" = "Avondrood";
 "Switch on by the clock" = "Schakel in op tijd";
 "System" = "Systeem";
 "Take a Break" = "Neem pauze";

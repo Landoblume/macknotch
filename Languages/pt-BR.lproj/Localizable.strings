@@ -50,6 +50,7 @@
 "Breathe out" = "Expire";
 "Calendar" = "Calendário";
 "Cancel" = "Cancelar";
+"Candy" = "Doce";
 "Case" = "Estojo";
 "Center third" = "Terço central";
 "Chat" = "Conversa";
@@ -61,6 +62,7 @@
 "Choose a city" = "Escolha uma cidade";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "Escolha o arquivo de texto que o atalho do iPhone salva no iCloud Drive.";
 "City" = "Cidade";
+"Classic" = "Clássico";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "O Claude Code não respondeu.";
 "Claude Code sessions from the last day show up here." = "As sessões do Claude Code do último dia aparecem aqui.";
@@ -75,6 +77,8 @@
 "Close Window" = "Fechar janela";
 "Cloudy" = "Nublado";
 "Code Reviews" = "Revisões de código";
+"Color" = "Cor";
+"Color Theme" = "Tema de cor";
 "Complete %@" = "Concluir %@";
 "Connect" = "Conectar";
 "Connect Calendar" = "Conectar calendário";
@@ -85,6 +89,7 @@
 "Copy" = "Copiar";
 "Copy again" = "Copiar de novo";
 "Could not change this: %@" = "Não foi possível alterar: %@";
+"Custom" = "Própria";
 "Cut" = "Cortar";
 "Dark mode" = "Modo escuro";
 "Dashboard" = "Painel";
@@ -109,6 +114,7 @@
 "Focus %lld min" = "Foco %lld min";
 "Focus Timer" = "Timer de foco";
 "Fog" = "Neblina";
+"Forest" = "Floresta";
 "French" = "Francês";
 "From" = "Das";
 "General" = "Geral";
@@ -117,6 +123,7 @@
 "Get Ollama" = "Obter o Ollama";
 "Get Version %@" = "Obter a versão %@";
 "Give the token read access only. It is kept in your keychain." = "Dê ao token apenas acesso de leitura. Ele fica nas suas chaves.";
+"Grape" = "Uva";
 "Health" = "Saúde";
 "Humidity %lld%%  Wind %lld %@" = "Umidade %lld%%  Vento %lld %@";
 "In %@ days" = "Em %@ dias";
@@ -176,6 +183,7 @@
 "Notifications" = "Notificações";
 "Now" = "Agora";
 "Now playing" = "Tocando agora";
+"Ocean" = "Oceano";
 "Open System Settings" = "Abrir Ajustes do Sistema";
 "Open at login" = "Abrir ao iniciar sessão";
 "Open in a window" = "Abrir em uma janela";
@@ -248,6 +256,7 @@
 "Stop Answering Here" = "Parar de responder aqui";
 "Stop Tracking" = "Parar monitoramento";
 "Storage" = "Armazenamento";
+"Sunset" = "Pôr do sol";
 "Switch on by the clock" = "Ativar por horário";
 "System" = "Sistema";
 "Take a Break" = "Fazer uma pausa";

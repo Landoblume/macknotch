@@ -85,8 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             ModuleContent(module: module, model: model)
                 .padding(16)
                 .frame(minWidth: 480, minHeight: 260)
-                .background(.black)
-                .environment(\.colorScheme, .dark)
+                .modifier(ModuleWindowStyle(model: model))
         )
         window.styleMask.insert(.resizable)
         window.delegate = self
@@ -114,5 +113,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func bringForward(_ window: NSWindow) {
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+    }
+}
+
+/// Follows the theme while the window is open.
+private struct ModuleWindowStyle: ViewModifier {
+    let model: AppModel
+
+    func body(content: Content) -> some View {
+        content
+            .background(ThemeGlow())
+            .background(.black)
+            .environment(\.colorScheme, .dark)
+            .theme(model.theme)
     }
 }

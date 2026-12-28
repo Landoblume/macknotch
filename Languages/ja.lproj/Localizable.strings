@@ -50,6 +50,7 @@
 "Breathe out" = "吐いて";
 "Calendar" = "カレンダー";
 "Cancel" = "キャンセル";
+"Candy" = "キャンディ";
 "Case" = "ケース";
 "Center third" = "中央1/3";
 "Chat" = "チャット";
@@ -61,6 +62,7 @@
 "Choose a city" = "都市を選択";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "iPhoneのショートカットがiCloud Driveに保存するテキストファイルを選んでください。";
 "City" = "都市";
+"Classic" = "クラシック";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Codeから応答がありませんでした。";
 "Claude Code sessions from the last day show up here." = "過去1日のClaude Codeセッションがここに表示されます。";
@@ -75,6 +77,8 @@
 "Close Window" = "ウインドウを閉じる";
 "Cloudy" = "曇り";
 "Code Reviews" = "コードレビュー";
+"Color" = "カラー";
+"Color Theme" = "カラーテーマ";
 "Complete %@" = "%@を完了";
 "Connect" = "接続";
 "Connect Calendar" = "カレンダーに接続";
@@ -85,6 +89,7 @@
 "Copy" = "コピー";
 "Copy again" = "もう一度コピー";
 "Could not change this: %@" = "変更できませんでした: %@";
+"Custom" = "カスタム";
 "Cut" = "カット";
 "Dark mode" = "ダークモード";
 "Dashboard" = "ダッシュボード";
@@ -109,6 +114,7 @@
 "Focus %lld min" = "集中 %lld分";
 "Focus Timer" = "集中タイマー";
 "Fog" = "霧";
+"Forest" = "フォレスト";
 "French" = "フランス語";
 "From" = "開始";
 "General" = "一般";
@@ -117,6 +123,7 @@
 "Get Ollama" = "Ollamaを入手";
 "Get Version %@" = "バージョン%@を入手";
 "Give the token read access only. It is kept in your keychain." = "トークンには読み取り権限だけを付けてください。キーチェーンに保存されます。";
+"Grape" = "グレープ";
 "Health" = "健康";
 "Humidity %lld%%  Wind %lld %@" = "湿度 %lld%%  風 %lld %@";
 "In %@ days" = "%@日後";
@@ -176,6 +183,7 @@
 "Notifications" = "通知";
 "Now" = "今";
 "Now playing" = "再生中";
+"Ocean" = "オーシャン";
 "Open System Settings" = "システム設定を開く";
 "Open at login" = "ログイン時に開く";
 "Open in a window" = "ウインドウで開く";
@@ -248,6 +256,7 @@
 "Stop Answering Here" = "ここで答えるのをやめる";
 "Stop Tracking" = "記録を停止";
 "Storage" = "ストレージ";
+"Sunset" = "サンセット";
 "Switch on by the clock" = "時刻で切り替える";
 "System" = "システム";
 "Take a Break" = "休憩する";

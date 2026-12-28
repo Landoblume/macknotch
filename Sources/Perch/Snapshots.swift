@@ -47,6 +47,15 @@ enum Snapshots {
         try scene("drop-files", in: folder) { _, state in state.overlay = .drop(hovered: .airDrop) }
         try scene("drop-files-shelf", in: folder) { _, state in state.overlay = .drop(hovered: .shelf) }
         try scene("snap-window", in: folder) { _, state in state.overlay = .snap(hovered: .leftHalf) }
+        try scene("hover-first", in: folder) { model, state in state.hovered = model.modules.visible.first }
+        try scene("hover-name", in: folder) { model, state in
+            model.theme.style = .ocean
+            state.hovered = .agents
+        }
+        try scene("hover-last", in: folder) { model, state in state.hovered = model.modules.visible.last }
+        for style in Theme.Style.allCases where style != .classic {
+            try scene("theme-\(style.rawValue)", in: folder) { model, _ in model.theme.style = style }
+        }
         for (index, module) in NotchModule.allCases.enumerated() {
             try scene(String(format: "module-%02d-%@", index + 1, module.rawValue), in: folder) { model, _ in
                 model.modules.select(module)
@@ -55,7 +64,7 @@ enum Snapshots {
         let player = LockScreenView(media: try sampleModel().media).padding(20).background(.indigo)
         try render(player, size: CGSize(width: 400, height: 144)).write(to: folder.appendingPathComponent("lock-screen.png"))
         let settings = SettingsView(model: try sampleModel()).background(Color(nsColor: .windowBackgroundColor))
-        try render(settings, size: CGSize(width: 420, height: 1500))
+        try render(settings, size: CGSize(width: 420, height: 1600))
             .write(to: folder.appendingPathComponent("settings.png"))
     }
 
@@ -83,6 +92,7 @@ enum Snapshots {
         let now = Date()
         model.modules = ModuleSelection()
         model.stripEnabled = true
+        model.theme = Theme()
 
         let fields = ["playing", "Sample Song", "Sample Artist", "Sample Album", "215000", "83", ""]
         var track = NowPlaying(
@@ -245,7 +255,8 @@ enum Snapshots {
     }
 
     private static func render(_ view: some View, size: CGSize) throws -> Data {
-        let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height))
+        let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height)
+            .environment(\.animatesContent, false))
         host.frame = CGRect(origin: .zero, size: size)
         let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false

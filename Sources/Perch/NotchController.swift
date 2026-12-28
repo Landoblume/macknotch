@@ -89,7 +89,10 @@ final class NotchController {
         }
         withAnimation(.spring(duration: Self.animationDuration, bounce: isOpen ? 0.15 : 0)) {
             state.isOpen = isOpen
-            if !isOpen { state.overlay = nil }
+            if !isOpen {
+                state.overlay = nil
+                state.hovered = nil
+            }
         }
         if !isOpen { resizeForClosedState() }
     }

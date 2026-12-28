@@ -68,6 +68,7 @@ struct SettingsView: View {
                     Text(loginError).font(.caption).foregroundStyle(.red)
                 }
             }
+            Section("Color Theme") { ThemePicker(theme: $model.theme) }
             Section("Profile") {
                 Picker("Modules to show", selection: Binding(
                     get: { model.activeProfile }, set: { model.activateProfile($0) }

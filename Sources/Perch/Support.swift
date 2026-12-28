@@ -180,13 +180,15 @@ struct Placeholder: View {
 /// The system progress bar turns grey in windows that are not active, and the notch never is.
 struct ProgressBar: View {
     let value: Double
-    var color: Color = .white
+    /// The theme's color if there is none.
+    var color: Color?
     var label: LocalizedStringKey = "Progress"
+    @Environment(\.accent) private var accent
 
     var body: some View {
         GeometryReader { proxy in
             Capsule().fill(.white.opacity(0.2))
-            Capsule().fill(color).frame(width: proxy.size.width * min(1, max(0, value)))
+            Capsule().fill(color ?? accent ?? .white).frame(width: proxy.size.width * min(1, max(0, value)))
         }
         .frame(height: 5)
         .accessibilityElement()
@@ -198,14 +200,21 @@ struct ProgressBar: View {
 struct Ring: View {
     let value: Double
     let color: Color
+    @State private var hasAppeared = false
+    @Environment(\.animatesContent) private var animatesContent
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
 
     var body: some View {
+        let isFilled = hasAppeared || !animatesContent || reducesMotion
         ZStack {
             Circle().stroke(color.opacity(0.25), lineWidth: 7)
             Circle()
-                .trim(from: 0, to: min(1, max(0, value)))
+                .trim(from: 0, to: isFilled ? min(1, max(0, value)) : 0)
                 .stroke(color, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                 .rotationEffect(.degrees(-90))
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.5).delay(0.1)) { hasAppeared = true }
         }
         .accessibilityHidden(true)
     }

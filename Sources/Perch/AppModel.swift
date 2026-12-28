@@ -57,6 +57,7 @@ final class AppModel {
             mediaKeys.setEnabled(handlesMediaKeys)
         }
     }
+    var theme: Theme { didSet { Saved.save(theme, "theme") } }
     var prompterText: String { didSet { UserDefaults.standard.set(prompterText, forKey: "prompterText") } }
 
     /// The time the closed notch goes by. Moves every second during a timer, else every 15.
@@ -95,6 +96,7 @@ final class AppModel {
         usesAllDisplays = flag("usesAllDisplays", default: false)
         shortcutEnabled = flag("shortcutEnabled", default: true)
         snapsWindows = flag("snapsWindows", default: false)
+        theme = Saved.load(Theme.self, "theme") ?? Theme()
         prompterText = defaults.string(forKey: "prompterText") ?? ""
     }
 
@@ -260,6 +262,8 @@ final class NotchState {
     var isOpen = false
     var isPinned = false
     var overlay: Overlay?
+    /// The module icon the pointer is on.
+    var hovered: NotchModule?
 
     init(geometry: NotchGeometry) {
         self.geometry = geometry

@@ -50,6 +50,7 @@
 "Breathe out" = "내쉬기";
 "Calendar" = "캘린더";
 "Cancel" = "취소";
+"Candy" = "캔디";
 "Case" = "케이스";
 "Center third" = "가운데 1/3";
 "Chat" = "대화";
@@ -61,6 +62,7 @@
 "Choose a city" = "도시 선택";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "iPhone 단축어가 iCloud Drive에 저장하는 텍스트 파일을 선택하세요.";
 "City" = "도시";
+"Classic" = "클래식";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code가 응답하지 않았습니다.";
 "Claude Code sessions from the last day show up here." = "지난 하루 동안의 Claude Code 세션이 여기에 표시됩니다.";
@@ -75,6 +77,8 @@
 "Close Window" = "윈도우 닫기";
 "Cloudy" = "흐림";
 "Code Reviews" = "코드 리뷰";
+"Color" = "색상";
+"Color Theme" = "색상 테마";
 "Complete %@" = "%@ 완료";
 "Connect" = "연결";
 "Connect Calendar" = "캘린더 연결";
@@ -85,6 +89,7 @@
 "Copy" = "복사";
 "Copy again" = "다시 복사";
 "Could not change this: %@" = "변경할 수 없습니다: %@";
+"Custom" = "사용자 설정";
 "Cut" = "잘라내기";
 "Dark mode" = "다크 모드";
 "Dashboard" = "대시보드";
@@ -109,6 +114,7 @@
 "Focus %lld min" = "집중 %lld분";
 "Focus Timer" = "집중 타이머";
 "Fog" = "안개";
+"Forest" = "숲";
 "French" = "프랑스어";
 "From" = "시작";
 "General" = "일반";
@@ -117,6 +123,7 @@
 "Get Ollama" = "Ollama 받기";
 "Get Version %@" = "버전 %@ 받기";
 "Give the token read access only. It is kept in your keychain." = "토큰에는 읽기 권한만 주세요. 키체인에 보관됩니다.";
+"Grape" = "포도";
 "Health" = "건강";
 "Humidity %lld%%  Wind %lld %@" = "습도 %lld%%  바람 %lld %@";
 "In %@ days" = "%@일 후";
@@ -176,6 +183,7 @@
 "Notifications" = "알림";
 "Now" = "지금";
 "Now playing" = "지금 재생 중";
+"Ocean" = "바다";
 "Open System Settings" = "시스템 설정 열기";
 "Open at login" = "로그인 시 열기";
 "Open in a window" = "윈도우에서 열기";
@@ -248,6 +256,7 @@
 "Stop Answering Here" = "여기에서 답하기 중지";
 "Stop Tracking" = "기록 중지";
 "Storage" = "저장 공간";
+"Sunset" = "노을";
 "Switch on by the clock" = "시간에 맞춰 켜기";
 "System" = "시스템";
 "Take a Break" = "휴식하기";

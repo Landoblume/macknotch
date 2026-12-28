@@ -50,6 +50,7 @@
 "Breathe out" = "呼气";
 "Calendar" = "日历";
 "Cancel" = "取消";
+"Candy" = "糖果";
 "Case" = "充电盒";
 "Center third" = "中间三分之一";
 "Chat" = "对话";
@@ -61,6 +62,7 @@
 "Choose a city" = "选择城市";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "选择 iPhone 快捷指令存储到 iCloud 云盘的文本文件。";
 "City" = "城市";
+"Classic" = "经典";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code 没有回答。";
 "Claude Code sessions from the last day show up here." = "最近一天的 Claude Code 会话会显示在这里。";
@@ -75,6 +77,8 @@
 "Close Window" = "关闭窗口";
 "Cloudy" = "阴";
 "Code Reviews" = "代码审查";
+"Color" = "颜色";
+"Color Theme" = "颜色主题";
 "Complete %@" = "完成 %@";
 "Connect" = "连接";
 "Connect Calendar" = "连接日历";
@@ -85,6 +89,7 @@
 "Copy" = "拷贝";
 "Copy again" = "再次拷贝";
 "Could not change this: %@" = "无法更改：%@";
+"Custom" = "自定义";
 "Cut" = "剪切";
 "Dark mode" = "深色模式";
 "Dashboard" = "仪表盘";
@@ -109,6 +114,7 @@
 "Focus %lld min" = "专注 %lld 分钟";
 "Focus Timer" = "专注计时器";
 "Fog" = "雾";
+"Forest" = "森林";
 "French" = "法语";
 "From" = "从";
 "General" = "通用";
@@ -117,6 +123,7 @@
 "Get Ollama" = "获取 Ollama";
 "Get Version %@" = "获取版本 %@";
 "Give the token read access only. It is kept in your keychain." = "只给令牌读取权限。它保存在你的钥匙串中。";
+"Grape" = "葡萄";
 "Health" = "健康";
 "Humidity %lld%%  Wind %lld %@" = "湿度 %lld%%  风速 %lld %@";
 "In %@ days" = "%@ 天后";
@@ -176,6 +183,7 @@
 "Notifications" = "通知";
 "Now" = "现在";
 "Now playing" = "正在播放";
+"Ocean" = "海洋";
 "Open System Settings" = "打开系统设置";
 "Open at login" = "登录时打开";
 "Open in a window" = "在窗口中打开";
@@ -248,6 +256,7 @@
 "Stop Answering Here" = "不再在此处理";
 "Stop Tracking" = "停止记录";
 "Storage" = "储存空间";
+"Sunset" = "日落";
 "Switch on by the clock" = "按时间自动启用";
 "System" = "系统";
 "Take a Break" = "休息一下";

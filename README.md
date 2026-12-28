@@ -38,6 +38,7 @@ Also:
 - **Lock screen music.** Off by default.
 - **Languages:** English, Chinese, Dutch, French, German, Italian, Japanese, Korean, Polish,
   Portuguese, and Spanish.
+- **Color themes:** pick one in Settings, or choose your own color.
 - Any module can open in its own window, and any module can be turned off.
 
 It also works on Macs and displays without a notch.

@@ -17,6 +17,8 @@ final class NotchPanel: NSPanel {
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
         becomesKeyOnlyIfNeeded = true
+        // Perch is never the active app, and macOS hides the tooltips of inactive ones.
+        allowsToolTipsWhenApplicationIsInactive = true
     }
 
     var onCancel: () -> Void = {}
