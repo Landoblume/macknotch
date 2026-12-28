@@ -8,6 +8,8 @@ public enum LiveActivity: Equatable, Sendable {
     case notice(symbol: String, text: String)
     case timer(FocusTimer)
     case event(AgendaEvent)
+    /// How many Claude Code sessions asked something and wait for the user.
+    case waiting(Int)
     case media(NowPlaying)
 
     /// How soon before it starts an event appears.
@@ -17,12 +19,13 @@ public enum LiveActivity: Equatable, Sendable {
 
     public static func current(
         approval: ApprovalRequest? = nil, notice: LiveActivity?, timer: FocusTimer?, events: [AgendaEvent],
-        media: NowPlaying?, now: Date
+        waiting: Int = 0, media: NowPlaying?, now: Date
     ) -> LiveActivity? {
         if let approval { return .approval(project: approval.project) }
         if let notice { return notice }
         if let timer, timer.isRunning { return .timer(timer) }
         if let event = dueEvent(in: events, now: now) { return .event(event) }
+        if waiting > 0 { return .waiting(waiting) }
         if let media, media.isPlaying { return .media(media) }
         return nil
     }

@@ -19,13 +19,12 @@
 "%lld of %lld focus sessions done" = "%lld de %lld sesiones completadas";
 "%lld seconds left" = "Quedan %lld segundos";
 "1 event left" = "Queda 1 evento";
-"Active" = "Activa";
 "Add" = "Añadir";
 "Add a glass" = "Añadir un vaso";
 "Add a task" = "Añadir una tarea";
 "Add apps" = "Añadir apps";
 "Add your favorite apps" = "Añade tus apps favoritas";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Añade un hook a los ajustes de Claude Code y guarda una copia de los anteriores.";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Añade hooks a los ajustes de Claude Code y guarda una copia de los anteriores.";
 "AirDrop" = "AirDrop";
 "All day" = "Todo el día";
 "All done." = "Todo listo.";
@@ -65,6 +64,7 @@
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code no respondió.";
 "Claude Code sessions from the last day show up here." = "Aquí aparecen las sesiones de Claude Code del último día.";
+"Claude Code sessions waiting for you: %lld" = "Sesiones de Claude Code que te esperan: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code espera tu respuesta en %@";
 "Claude Code was not found on this Mac." = "No se encontró Claude Code en este Mac.";
 "Claude Code's questions show up here and in the terminal." = "Las preguntas de Claude Code aparecen aquí y en el terminal.";
@@ -156,6 +156,7 @@
 "Move" = "Muévete";
 "Muted" = "Silenciado";
 "Name" = "Nombre";
+"Needs you" = "Te necesita";
 "New Note" = "Nueva nota";
 "New Profile" = "Nuevo perfil";
 "New chat" = "Chat nuevo";
@@ -233,6 +234,7 @@
 "Show lyrics" = "Mostrar la letra";
 "Show music on the lock screen" = "Mostrar música en la pantalla bloqueada";
 "Show on all displays" = "Mostrar en todas las pantallas";
+"Show What Sessions Are Doing" = "Mostrar qué hacen las sesiones";
 "Skip" = "Omitir";
 "Snap windows by dragging them to the notch" = "Ajustar ventanas arrastrándolas al notch";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "El ajuste de ventanas y el volumen necesitan permiso de Accesibilidad. El brillo y la pantalla bloqueada usan partes de macOS que Apple puede cambiar en cualquier momento. Las letras envían el título y el artista a lrclib.net.";
@@ -287,6 +289,7 @@
 "Water" = "Agua";
 "Weather" = "Tiempo";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "Lo que preguntas se envía a OpenAI, que lo cobra a tu cuenta. La clave se guarda en tu llavero.";
+"Working" = "Trabajando";
 "Workspace" = "Espacio de trabajo";
 "You can also answer in the terminal." = "También puedes responder en el terminal.";
 "Your Jira issues" = "Tus incidencias de Jira";

@@ -97,9 +97,65 @@ final class DevicesStore {
 @Observable
 final class AgentsStore {
     var sessions: [AgentSession] = []
+    /// The ones that need the user, kept up to date while the notch is closed too.
+    var waiting: [AgentSession] = []
+
+    @ObservationIgnored var onWaiting: (AgentSession) -> Void = { _ in }
+    @ObservationIgnored private var isChecking = false
 
     func refresh() async {
-        sessions = await Task.detached(priority: .utility) { Self.scan() }.value
+        sessions = await Task.detached(priority: .utility) {
+            let statuses = Self.statuses()
+            return AgentSession.inOrder(Self.scan().map { Self.withState($0, statuses) })
+        }.value
+    }
+
+    /// Reads only the sessions that are running, so it is cheap enough to do often.
+    func check() async {
+        guard !isChecking else { return }
+        isChecking = true
+        defer { isChecking = false }
+        let found = await Task.detached(priority: .utility) {
+            let statuses = Self.statuses()
+            return statuses.values.compactMap { status -> AgentSession? in
+                let file = URL(fileURLWithPath: status.log)
+                return AgentSession(id: file.lastPathComponent, log: logTail(file), updatedAt: status.date)
+                    .map { Self.withState($0, statuses) }
+            }
+        }.value
+        let old = Set(waiting.map(\.id))
+        let new = AgentSession.inOrder(found.filter { $0.state == .needsYou })
+        if new != waiting { waiting = new }
+        if let session = new.first(where: { !old.contains($0.id) }) { onWaiting(session) }
+    }
+
+    nonisolated private static func withState(_ session: AgentSession, _ statuses: [String: AgentStatus]) -> AgentSession {
+        var session = session
+        session.state = statuses[session.sessionID]?.state(in: session)
+        return session
+    }
+
+    /// The last event of each running session, by session. Each file is named after a process.
+    nonisolated private static func statuses() -> [String: AgentStatus] {
+        let files = (try? FileManager.default.contentsOfDirectory(
+            at: ApprovalsStore.folder, includingPropertiesForKeys: nil
+        )) ?? []
+        var statuses: [String: AgentStatus] = [:]
+        for file in files where file.pathExtension == "status" {
+            guard let process = pid_t(file.deletingPathExtension().lastPathComponent) else { continue }
+            // Closed or crashed without a word.
+            if kill(process, 0) != 0, errno == ESRCH {
+                try? FileManager.default.removeItem(at: file)
+                continue
+            }
+            // Not from a URL's cached values, because the file is replaced again and again.
+            let date = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.modificationDate] as? Date
+            guard let date, let input = try? Data(contentsOf: file),
+                  let status = AgentStatus(hookInput: input, date: date) else { continue }
+            if let other = statuses[status.sessionID], other.date > status.date { continue }
+            statuses[status.sessionID] = status
+        }
+        return statuses
     }
 
     nonisolated private static func scan() -> [AgentSession] {

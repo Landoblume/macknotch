@@ -57,6 +57,16 @@ public struct AgentSession: Equatable, Identifiable, Sendable {
     public var startFolder: String
     public var lastMessage: String
     public var updatedAt: Date
+    /// The name Claude Code or the user gave it.
+    public var title: String?
+    public var branch: String?
+    /// Nil if Perch has not heard from it, because its hooks are off or it has ended.
+    public var state: AgentState?
+    /// When Claude last wrote something or used a tool.
+    var lastActivity: Date?
+    var lastToolResult: Date?
+    /// When the user last stopped Claude.
+    var interruptedAt: Date?
 
     public var project: String { (folder as NSString).lastPathComponent }
     /// The log is named after the session.
@@ -65,16 +75,31 @@ public struct AgentSession: Equatable, Identifiable, Sendable {
     /// `start` and `log` are the two ends of the log. They may be cut off partway through a
     /// line, so lines that do not parse are skipped.
     public init?(id: String, start: String = "", log: String, updatedAt: Date) {
+        let format = ISO8601DateFormatter()
+        format.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         var folder: String?
         var message: String?
+        var customTitle: String?
+        var aiTitle: String?
         for line in log.split(separator: "\n").reversed() {
             guard let entry = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any]
             else { continue }
             folder = folder ?? entry["cwd"] as? String
-            if message == nil, entry["type"] as? String == "assistant" || entry["type"] as? String == "user" {
-                message = Self.text(of: entry["message"] as? [String: Any])
-            }
-            if folder != nil, message != nil { break }
+            branch = branch ?? entry["gitBranch"] as? String
+            customTitle = customTitle ?? entry["customTitle"] as? String
+            aiTitle = aiTitle ?? entry["aiTitle"] as? String
+            let type = entry["type"] as? String
+            guard type == "assistant" || type == "user" else { continue }
+            let content = entry["message"] as? [String: Any]
+            let text = Self.text(of: content)
+            let time = (entry["timestamp"] as? String).flatMap(format.date(from:))
+            let isInterruption = type == "user" && text?.hasPrefix("[Request interrupted by user") == true
+            let hasResult = (content?["content"] as? [[String: Any]] ?? []).contains { $0["type"] as? String == "tool_result" }
+            if isInterruption { interruptedAt = interruptedAt ?? time }
+            if hasResult { lastToolResult = lastToolResult ?? time }
+            if type == "assistant" || hasResult { lastActivity = lastActivity ?? time }
+            // Claude Code logs its own notes, such as <task-notification>, as if the user wrote them.
+            if type == "assistant" || !(isInterruption || text?.hasPrefix("<") == true) { message = message ?? text }
         }
         guard let folder else { return nil }
         self.id = id
@@ -84,6 +109,17 @@ public struct AgentSession: Equatable, Identifiable, Sendable {
         }.first ?? folder
         self.lastMessage = message ?? ""
         self.updatedAt = updatedAt
+        title = customTitle ?? aiTitle
+        // What Claude Code logs outside a repository, or without a branch.
+        if branch == "" || branch == "HEAD" { branch = nil }
+    }
+
+    /// The sessions that wait for the user first, then the ones at work, each newest first.
+    public static func inOrder(_ sessions: [AgentSession]) -> [AgentSession] {
+        sessions.sorted {
+            let (a, b) = ($0.state ?? .done, $1.state ?? .done)
+            return a == b ? $0.updatedAt > $1.updatedAt : a < b
+        }
     }
 
     private static func text(of message: [String: Any]?) -> String? {

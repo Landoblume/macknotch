@@ -76,6 +76,7 @@ final class AppModel {
     @ObservationIgnored private var dueProfile: UUID?
     @ObservationIgnored private var ticks = 0
     @ObservationIgnored private var offeredMeeting: String?
+    @ObservationIgnored private var offeredSessions: Set<String> = []
 
     init(isPreview: Bool = false) {
         self.isPreview = isPreview
@@ -131,6 +132,12 @@ final class AppModel {
         notifications.onNew = { [weak self] in
             self?.showNotice(symbol: "bell.badge.fill", text: NotificationsStore.appName($0), seconds: 4)
         }
+        agents.onWaiting = { [weak self] session in
+            // A permission prompt has its own place in the notch.
+            guard let self, modules.enabled.contains(.agents),
+                  !approvals.requests.contains(where: { $0.sessionID == session.sessionID }) else { return }
+            showNotice(symbol: "questionmark.bubble.fill", text: session.project, seconds: 4)
+        }
         media.start()
         calendar.start()
         tasks.start()
@@ -166,6 +173,7 @@ final class AppModel {
             notice: notice,
             timer: modules.enabled.contains(.timer) ? timer.timer : nil,
             events: modules.enabled.contains(.calendar) ? calendar.reminders : [],
+            waiting: modules.enabled.contains(.agents) ? agents.waiting.count : 0,
             media: modules.enabled.contains(.media) ? media.nowPlaying : nil,
             now: now
         )
@@ -185,6 +193,10 @@ final class AppModel {
             // Only once for each meeting, so that the user can still go elsewhere.
             offeredMeeting = key
             modules.select(.calendar)
+        } else if showsModule, case .waiting = activity {
+            let sessions = Set(agents.waiting.map(\.id))
+            if !sessions.isSubset(of: offeredSessions) { modules.select(.agents) }
+            offeredSessions = sessions
         }
     }
 
@@ -204,7 +216,10 @@ final class AppModel {
         approvals.check()
         // Starts once the user has given permission.
         if handlesMediaKeys { mediaKeys.setEnabled(true) }
-        if ticks % 3 == 0 { Task { await notifications.check() } }
+        if ticks % 3 == 0 {
+            Task { await notifications.check() }
+            if approvals.showsStatus || !agents.waiting.isEmpty { Task { await agents.check() } }
+        }
         if ticks % 60 == 1 {
             Task { await updates.checkIfDue(date) }
             let due = profiles.first { $0.isDue(at: Calendar.current.component(.hour, from: date)) }?.id

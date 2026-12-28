@@ -5,6 +5,7 @@ private func data(_ text: String) -> Data { Data(text.utf8) }
 
 final class ApprovalTests: XCTestCase {
     private let script = "/Users/me/Library/Application Support/Perch/it's.sh"
+    private let status = "/Users/me/Library/Application Support/Perch/status.sh"
 
     func testShowsTheWholeCommand() throws {
         let input = #"{"session_id":"s","cwd":"/Users/me/app","transcript_path":"/l","tool_name":"Bash","tool_input":{"command":"rm -rf build && make","description":"Clean"}}"#
@@ -55,10 +56,10 @@ final class ApprovalTests: XCTestCase {
 
     func testInstallKeepsOtherSettings() throws {
         let before = data(#"{"model":"opus","hooks":{"Stop":[{"hooks":[]}],"PermissionRequest":[{"matcher":"Bash","hooks":[{"type":"command","command":"mine"}]}]}}"#)
-        let installed = try ApprovalHook.settings(before, installing: true, script: script)
+        let installed = try ApprovalHook.settings(before, installing: true, script: script, statusScript: status)
         XCTAssertTrue(ApprovalHook.isInstalled(in: installed, script: script))
-        XCTAssertEqual(try ApprovalHook.settings(installed, installing: true, script: script), installed)
-        let removed = try ApprovalHook.settings(installed, installing: false, script: script)
+        XCTAssertEqual(try ApprovalHook.settings(installed, installing: true, script: script, statusScript: status), installed)
+        let removed = try ApprovalHook.settings(installed, installing: false, script: script, statusScript: status)
         XCTAssertFalse(ApprovalHook.isInstalled(in: removed, script: script))
         XCTAssertEqual(
             try JSONSerialization.jsonObject(with: removed) as? NSDictionary,
@@ -66,13 +67,23 @@ final class ApprovalTests: XCTestCase {
         )
     }
 
+    func testAddsStatusHooksToAnOlderInstall() throws {
+        let old = data(#"{"hooks":{"PermissionRequest":[{"matcher":"*","hooks":[{"type":"command","command":"'/a/p.sh'"}]}]}}"#)
+        XCTAssertTrue(ApprovalHook.isInstalled(in: old, script: "/a/p.sh"))
+        XCTAssertFalse(ApprovalHook.showsStatus(in: old, script: status))
+        let new = try ApprovalHook.settings(old, installing: true, script: "/a/p.sh", statusScript: status)
+        XCTAssertTrue(ApprovalHook.showsStatus(in: new, script: status))
+        let hooks = (try JSONSerialization.jsonObject(with: new) as? [String: Any])?["hooks"] as? [String: [Any]]
+        XCTAssertEqual(hooks?.mapValues(\.count), ["PermissionRequest": 1, "UserPromptSubmit": 1, "Stop": 1, "SessionEnd": 1])
+    }
+
     func testNeverReplacesSettingsItCannotRead() throws {
-        for text in ["{ // comment\n}", "[]", #"{"hooks":[]}"#, #"{"hooks":{"PermissionRequest":{}}}"#] {
-            XCTAssertThrowsError(try ApprovalHook.settings(data(text), installing: true, script: script))
+        for text in ["{ // comment\n}", "[]", #"{"hooks":[]}"#, #"{"hooks":{"PermissionRequest":{}}}"#, #"{"hooks":{"Stop":{}}}"#] {
+            XCTAssertThrowsError(try ApprovalHook.settings(data(text), installing: true, script: script, statusScript: status))
         }
-        let fresh = try ApprovalHook.settings(nil, installing: true, script: script)
+        let fresh = try ApprovalHook.settings(nil, installing: true, script: script, statusScript: status)
         XCTAssertEqual(
-            try JSONSerialization.jsonObject(with: ApprovalHook.settings(fresh, installing: false, script: script)) as? NSDictionary, [:]
+            try JSONSerialization.jsonObject(with: ApprovalHook.settings(fresh, installing: false, script: script, statusScript: status)) as? NSDictionary, [:]
         )
     }
 
@@ -120,6 +131,8 @@ final class ApprovalTests: XCTestCase {
         try answer.write(to: asked.deletingPathExtension().appendingPathExtension("answer"), options: .atomic)
         XCTAssertEqual(finish(run), answer)
         XCTAssertFalse(FileManager.default.fileExists(atPath: asked.path))
+        let own = "\(ProcessInfo.processInfo.processIdentifier).status"
+        XCTAssertEqual(try Data(contentsOf: folder.appendingPathComponent(own)), data("{}"))
 
         // Answered in the terminal, so Perch removes the request.
         run = try start()

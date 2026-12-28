@@ -57,6 +57,7 @@ private struct LiveStrip: View {
         case .notice(let symbol, _): Image(systemName: symbol)
         case .timer(let timer): Image(systemName: timer.session == .work ? "timer" : "cup.and.saucer.fill")
         case .event(let event): Image(systemName: event.joinURL == nil ? "calendar" : "video.fill")
+        case .waiting: Image(systemName: "questionmark.bubble.fill").foregroundStyle(.orange)
         case .media(let track): Artwork(url: track.artworkURL, cornerRadius: 4).frame(width: 20, height: 20)
         }
     }
@@ -72,6 +73,7 @@ private struct LiveStrip: View {
             } else {
                 Text("Now")
             }
+        case .waiting(let count): Text(verbatim: "\(count)")
         case .media:
             // The animation dims parts of the icon, so a still copy behind it keeps it readable.
             ZStack {
@@ -87,6 +89,7 @@ private struct LiveStrip: View {
         case .notice(_, let text): "\(text)"
         case .timer(let timer): "\(timer.session.title), \(durationText(timer.remaining(at: now))) left"
         case .event(let event): "\(event.title), \(Agenda.relativeLabel(for: event, now: now))"
+        case .waiting(let count): "Claude Code sessions waiting for you: \(count)"
         case .media(let track): "Playing \(track.title) by \(track.artist)"
         }
     }

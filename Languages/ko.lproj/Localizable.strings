@@ -19,13 +19,12 @@
 "%lld of %lld focus sessions done" = "집중 세션 %2$lld회 중 %1$lld회 완료";
 "%lld seconds left" = "%lld초 남음";
 "1 event left" = "남은 이벤트 1개";
-"Active" = "활성";
 "Add" = "추가";
 "Add a glass" = "한 잔 추가";
 "Add a task" = "할 일 추가";
 "Add apps" = "앱 추가";
 "Add your favorite apps" = "즐겨 쓰는 앱을 추가하세요";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Claude Code 설정에 훅을 추가하고 이전 설정의 사본을 보관합니다.";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Claude Code 설정에 훅을 추가하고 이전 설정의 사본을 보관합니다.";
 "AirDrop" = "AirDrop";
 "All day" = "하루 종일";
 "All done." = "모두 완료했습니다.";
@@ -65,6 +64,7 @@
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code가 응답하지 않았습니다.";
 "Claude Code sessions from the last day show up here." = "지난 하루 동안의 Claude Code 세션이 여기에 표시됩니다.";
+"Claude Code sessions waiting for you: %lld" = "응답을 기다리는 Claude Code 세션: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code가 %@에서 답을 기다리고 있습니다";
 "Claude Code was not found on this Mac." = "이 Mac에서 Claude Code를 찾을 수 없습니다.";
 "Claude Code's questions show up here and in the terminal." = "Claude Code의 질문이 여기와 터미널에 표시됩니다.";
@@ -156,6 +156,7 @@
 "Move" = "움직이기";
 "Muted" = "음소거됨";
 "Name" = "이름";
+"Needs you" = "응답 필요";
 "New Note" = "새로운 메모";
 "New Profile" = "새로운 프로필";
 "New chat" = "새로운 대화";
@@ -233,6 +234,7 @@
 "Show lyrics" = "가사 표시";
 "Show music on the lock screen" = "잠금 화면에 음악 표시";
 "Show on all displays" = "모든 디스플레이에 표시";
+"Show What Sessions Are Doing" = "세션 상태 보기";
 "Skip" = "건너뛰기";
 "Snap windows by dragging them to the notch" = "노치로 드래그하여 윈도우 정렬";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "윈도우 정렬과 음량 표시에는 손쉬운 사용 권한이 필요합니다. 밝기와 잠금 화면은 Apple이 언제든 변경할 수 있는 macOS 기능을 사용합니다. 가사는 노래 제목과 아티스트를 lrclib.net으로 보냅니다.";
@@ -287,6 +289,7 @@
 "Water" = "물";
 "Weather" = "날씨";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "질문은 OpenAI로 전송되고 내 계정에 요금이 청구됩니다. 키는 키체인에 보관됩니다.";
+"Working" = "작업 중";
 "Workspace" = "작업 공간";
 "You can also answer in the terminal." = "터미널에서도 답할 수 있습니다.";
 "Your Jira issues" = "내 Jira 이슈";

@@ -22,7 +22,7 @@ A small Mac app that turns the notch into something useful. Hover over the notch
 | Clipboard | Text you copied lately, off until you turn it on |
 | System, Bluetooth | Processor, memory, storage, and batteries |
 | Code Reviews | What waits for you on GitHub, GitLab, Bitbucket, and Jira |
-| Claude Code | Recent sessions, and permission prompts you can allow or deny |
+| Claude Code | Which sessions need you or are at work, and permission prompts you can allow or deny |
 | Assistant | Ask and translate with Claude Code, Ollama, or OpenAI |
 | Teleprompter, Mirror | Read a script or check your camera under the notch |
 
@@ -70,9 +70,12 @@ are left out.
 ## Claude Code
 
 - **Permission prompts:** open the Claude Code module and click **Answer Permission Prompts Here**.
-  This adds a hook to `~/.claude/settings.json`, and keeps a copy of the old file beside it.
+  This adds hooks to `~/.claude/settings.json`, and keeps a copy of the old file beside it.
   Sessions that are already open may need a restart. The prompt still shows in the terminal, and
-  the first answer counts. The button also removes the hook.
+  the first answer counts. The button also removes the hooks.
+- **Sessions:** the same hooks show which sessions need you, are working, or are done, and the
+  closed notch counts the ones that asked you something. A session shows up after its next event.
+  If you turned the prompts on in version 0.1.0, click **Show What Sessions Are Doing** once.
 - **Assistant:** uses the Claude Code you are already signed in to, so it counts toward your
   Claude plan. Pick a session to ask with what it knows. The session itself is not changed, and
   the assistant cannot run commands or edit files.

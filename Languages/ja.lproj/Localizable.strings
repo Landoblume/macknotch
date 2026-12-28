@@ -19,13 +19,12 @@
 "%lld of %lld focus sessions done" = "集中セッション %2$lld回中%1$lld回完了";
 "%lld seconds left" = "残り%lld秒";
 "1 event left" = "残り1件の予定";
-"Active" = "実行中";
 "Add" = "追加";
 "Add a glass" = "1杯追加";
 "Add a task" = "タスクを追加";
 "Add apps" = "アプリを追加";
 "Add your favorite apps" = "よく使うアプリを追加";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Claude Codeの設定にフックを追加し、元の設定のコピーを残します。";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Claude Codeの設定にフックを追加し、元の設定のコピーを残します。";
 "AirDrop" = "AirDrop";
 "All day" = "終日";
 "All done." = "すべて完了しました。";
@@ -65,6 +64,7 @@
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Codeから応答がありませんでした。";
 "Claude Code sessions from the last day show up here." = "過去1日のClaude Codeセッションがここに表示されます。";
+"Claude Code sessions waiting for you: %lld" = "あなたを待っているClaude Codeセッション: %lld";
 "Claude Code waits for your answer in %@" = "Claude Codeが%@で回答を待っています";
 "Claude Code was not found on this Mac." = "このMacにClaude Codeが見つかりませんでした。";
 "Claude Code's questions show up here and in the terminal." = "Claude Codeの確認はここと「ターミナル」に表示されます。";
@@ -156,6 +156,7 @@
 "Move" = "体を動かしましょう";
 "Muted" = "消音";
 "Name" = "名前";
+"Needs you" = "対応が必要";
 "New Note" = "新規メモ";
 "New Profile" = "新規プロファイル";
 "New chat" = "新しいチャット";
@@ -233,6 +234,7 @@
 "Show lyrics" = "歌詞を表示";
 "Show music on the lock screen" = "ロック画面にミュージックを表示";
 "Show on all displays" = "すべてのディスプレイに表示";
+"Show What Sessions Are Doing" = "セッションの状態を表示";
 "Skip" = "スキップ";
 "Snap windows by dragging them to the notch" = "ノッチにドラッグしてウインドウを整列";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "ウインドウの整列と音量表示にはアクセシビリティの許可が必要です。明るさとロック画面は、Appleがいつでも変更できるmacOSの機能を使います。歌詞を表示すると、曲名とアーティスト名がlrclib.netに送信されます。";
@@ -287,6 +289,7 @@
 "Water" = "水分";
 "Weather" = "天気";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "質問はOpenAIに送信され、あなたのアカウントに課金されます。キーはキーチェーンに保存されます。";
+"Working" = "作業中";
 "Workspace" = "ワークスペース";
 "You can also answer in the terminal." = "ターミナルで答えることもできます。";
 "Your Jira issues" = "あなたのJira課題";

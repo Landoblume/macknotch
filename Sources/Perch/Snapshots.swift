@@ -24,6 +24,10 @@ enum Snapshots {
             state.isOpen = false
             approval(model)
         }
+        try scene("closed-waiting", in: folder) { model, state in
+            state.isOpen = false
+            model.agents.waiting = model.agents.sessions.filter { $0.state == .needsYou }
+        }
         try scene("closed-meeting", in: folder) { model, state in
             state.isOpen = false
             let start = Date().addingTimeInterval(4 * 60)
@@ -187,11 +191,22 @@ enum Snapshots {
             ),
         ]
         model.health.phone = PhoneHealth(text: "Steps: 8,234\nSleep: 7 h 10 min")
-        let log = #"{"type":"assistant","cwd":"/Users/me/sample-app","message":{"content":"All tests pass now."}}"#
-        model.agents.sessions = [0.0, 1500].compactMap {
-            AgentSession(id: "\($0)", log: log, updatedAt: now.addingTimeInterval(-$0))
+        let samples: [(String, String, String, AgentState, TimeInterval)] = [
+            ("Plan the import screen", "import-screen", "Should old files be replaced?", .needsYou, 240),
+            ("Fix the sign-in bug", "main", "Using Bash", .working, 0),
+            ("Speed up the tests", "faster-tests", "All tests pass now.", .done, 1500),
+        ]
+        model.agents.sessions = samples.compactMap { title, branch, text, state, age in
+            let log = """
+                {"aiTitle":"\(title)"}
+                {"type":"assistant","cwd":"/Users/me/sample-app","gitBranch":"\(branch)","message":{"content":"\(text)"}}
+                """
+            var session = AgentSession(id: title, log: log, updatedAt: now.addingTimeInterval(-age))
+            session?.state = state
+            return session
         }
         model.approvals.isInstalled = true
+        model.approvals.showsStatus = true
         model.approvals.requests = []
         model.assistant.provider = .claude
         model.assistant.models = ClaudeCode.models
