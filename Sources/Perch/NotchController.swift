@@ -58,9 +58,10 @@ final class NotchController {
 
     // MARK: Opening and closing
 
-    /// Opens ready for typing, and stays open until toggled again, for the keyboard shortcut.
+    /// For the keyboard shortcut. Goes to the command bar, also if the pointer opened the notch or
+    /// another app has the keyboard, and closes the notch if the user is already there.
     func toggle() {
-        if state.isOpen {
+        if state.isOpen, state.takesCommands, panel.isKeyWindow {
             close()
         } else {
             state.isPinned = true

@@ -3,10 +3,10 @@ import PerchCore
 import SwiftUI
 
 /// The text field that takes the place of the title when the shortcut opens the notch.
+/// `NotchPanel.startTyping` puts the cursor in it.
 struct CommandField: View {
     let model: AppModel
     @Bindable var state: NotchState
-    @FocusState private var isFocused: Bool
     @Environment(\.accent) private var accent
 
     var body: some View {
@@ -15,12 +15,10 @@ struct CommandField: View {
             TextField("Type a command…", text: $state.query)
                 .textFieldStyle(.plain)
                 .foregroundStyle(.white)
-                .focused($isFocused)
                 .onSubmit { state.run(model) }
                 .onKeyPress(.downArrow) { move(1) }
                 .onKeyPress(.upArrow) { move(-1) }
         }
-        .onAppear { isFocused = true }
         .onChange(of: state.query) { state.selection = 0 }
     }
 
