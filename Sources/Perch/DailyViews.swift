@@ -419,6 +419,7 @@ struct WeatherView: View {
                 ForEach(report.days.prefix(6)) { day in
                     HStack(spacing: 4) {
                         Text(day.date.formatted(dayFormat)).foregroundStyle(.secondary)
+                        Image(systemName: OpenMeteo.condition(for: day.code).symbol).symbolRenderingMode(.multicolor)
                         Text("\(degrees(day.high)) / \(degrees(day.low))")
                     }
                     .font(.caption)
