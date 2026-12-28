@@ -61,6 +61,14 @@ public struct FocusTimer: Codable, Equatable, Sendable {
         }
     }
 
+    /// Starts a new work session, whatever was going on.
+    public mutating func startWork(minutes: Int, at now: Date) {
+        reset()
+        session = .work
+        workMinutes = minutes
+        toggle(at: now)
+    }
+
     public mutating func reset() {
         endsAt = nil
         pausedRemaining = nil

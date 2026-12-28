@@ -33,6 +33,8 @@ Also:
 - **Live activities** at the sides of the closed notch: music, timer, next event, volume,
   and Claude Code waiting for an answer.
 - **⌃⌥N** opens and closes the notch from any app. Escape closes it too.
+- **Command bar:** after ⌃⌥N, just type. Go to a module or a Claude Code session, start a timer (`25`),
+  add a task or a note, flip a quick toggle, or ask the assistant. Arrow keys choose, Return runs.
 - **Profiles** show different modules at different times of day.
 - **Volume and brightness** can show in the notch in place of the macOS display. Off by default.
 - **Lock screen music.** Off by default.

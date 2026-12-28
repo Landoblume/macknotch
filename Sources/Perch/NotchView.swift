@@ -113,7 +113,9 @@ private struct OpenNotch: View {
                 header.frame(height: state.geometry.notchSize.height)
                 NotchDock(model: model, state: state).padding(.top, DockMotion.labelHeight)
                 Group {
-                    if let module = model.modules.current {
+                    if !state.query.isEmpty {
+                        CommandList(model: model, state: state)
+                    } else if let module = model.modules.current {
                         // A new identity for each module, so that it slides in like the first one.
                         ModuleContent(module: module, model: model).reveal(after: 0.05).id(module)
                     } else {
@@ -139,9 +141,15 @@ private struct OpenNotch: View {
     /// Keeps clear of the middle, where a physical notch would hide it.
     private var header: some View {
         HStack(spacing: 2) {
-            Text(model.modules.current?.title ?? AppInfo.name)
-                .font(.headline)
-                .foregroundStyle(.white)
+            Group {
+                if state.takesCommands {
+                    CommandField(model: model, state: state)
+                        .frame(width: (state.geometry.openSize.width - state.geometry.notchSize.width) / 2 - 30)
+                } else {
+                    Text(model.modules.current?.title ?? AppInfo.name).foregroundStyle(.white)
+                }
+            }
+            .font(.headline)
             Spacer(minLength: state.geometry.notchSize.width)
             if let module = model.modules.current {
                 button("macwindow", "Open in a window") {

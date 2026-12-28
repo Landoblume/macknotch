@@ -24,6 +24,7 @@
 "Add a task" = "タスクを追加";
 "Add apps" = "アプリを追加";
 "Add your favorite apps" = "よく使うアプリを追加";
+"Add “%@” to Tasks" = "「%@」をタスクに追加";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Claude Codeの設定にフックを追加し、元の設定のコピーを残します。";
 "AirDrop" = "AirDrop";
 "Album Art" = "アルバムアート";
@@ -37,6 +38,7 @@
 "Archive" = "アーカイブ";
 "Ask" = "質問";
 "Ask anything" = "何でも質問";
+"Ask the assistant “%@”" = "アシスタントに質問「%@」";
 "Assistant" = "アシスタント";
 "Battery" = "バッテリー";
 "Battery not reported" = "バッテリー情報なし";
@@ -114,6 +116,7 @@
 "Focus" = "集中";
 "Focus %lld min" = "集中 %lld分";
 "Focus Timer" = "集中タイマー";
+"Focus for %@ minutes" = "%@分間集中する";
 "Fog" = "霧";
 "Forest" = "フォレスト";
 "French" = "フランス語";
@@ -225,6 +228,7 @@
 "Right half" = "右半分";
 "Right third" = "右1/3";
 "Same as macOS" = "macOSと同じ";
+"Save “%@” as a note" = "「%@」をメモに保存";
 "Screen Time" = "スクリーンタイム";
 "See and add your Reminders." = "リマインダーを表示、追加できます。";
 "See how long you use each app. This stays on your Mac." = "各アプリの使用時間がわかります。データはMacの中だけに残ります。";
@@ -287,6 +291,7 @@
 "Turn On" = "オンにする";
 "Turn On Camera" = "カメラをオンにする";
 "Turn off display" = "ディスプレイをオフにする";
+"Type a command…" = "コマンドを入力…";
 "Under a minute" = "1分未満";
 "Undo" = "取り消す";
 "Unknown" = "不明";

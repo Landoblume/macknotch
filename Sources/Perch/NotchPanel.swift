@@ -23,12 +23,41 @@ final class NotchPanel: NSPanel {
 
     var onCancel: () -> Void = {}
 
+    /// Keys pressed before the command bar is ready, or nil when nothing waits for it.
+    private var heldKeys: [NSEvent]?
+
+    /// Takes the keyboard, and keeps what is typed until a text field has it.
+    func startTyping() {
+        heldKeys = []
+        makeKey()
+    }
+
+    func stopTyping() { heldKeys = nil }
+
+    override func makeFirstResponder(_ responder: NSResponder?) -> Bool {
+        let isDone = super.makeFirstResponder(responder)
+        if heldKeys != nil, firstResponder is NSTextView {
+            // Afterwards, because the field selects its text once it has the keyboard.
+            DispatchQueue.main.async { [weak self] in
+                guard let self, let keys = heldKeys else { return }
+                heldKeys = nil
+                keys.forEach { self.sendEvent($0) }
+            }
+        }
+        return isDone
+    }
+
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
     /// Clicking text in a window without the keyboard only hands it the keyboard, and the click
     /// is lost. Taking the keyboard first lets that same click place the cursor.
     override func sendEvent(_ event: NSEvent) {
+        // Escape, which is 53, still closes the notch.
+        if heldKeys != nil, event.type == .keyDown, event.keyCode != 53 {
+            heldKeys?.append(event)
+            return
+        }
         if event.type == .leftMouseDown, !isKeyWindow, let contentView,
            Self.hasTextInput(at: event.locationInWindow, in: contentView) {
             makeKey()

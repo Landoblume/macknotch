@@ -24,6 +24,7 @@
 "Add a task" = "添加任务";
 "Add apps" = "添加 App";
 "Add your favorite apps" = "添加常用 App";
+"Add “%@” to Tasks" = "将“%@”添加到任务";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "在 Claude Code 的设置中添加钩子，并保留原设置的副本。";
 "AirDrop" = "AirDrop";
 "Album Art" = "专辑封面";
@@ -37,6 +38,7 @@
 "Archive" = "归档";
 "Ask" = "提问";
 "Ask anything" = "随便问";
+"Ask the assistant “%@”" = "询问助手“%@”";
 "Assistant" = "助手";
 "Battery" = "电池";
 "Battery not reported" = "无电量信息";
@@ -114,6 +116,7 @@
 "Focus" = "专注";
 "Focus %lld min" = "专注 %lld 分钟";
 "Focus Timer" = "专注计时器";
+"Focus for %@ minutes" = "专注 %@ 分钟";
 "Fog" = "雾";
 "Forest" = "森林";
 "French" = "法语";
@@ -225,6 +228,7 @@
 "Right half" = "右半边";
 "Right third" = "右侧三分之一";
 "Same as macOS" = "与 macOS 相同";
+"Save “%@” as a note" = "将“%@”存为笔记";
 "Screen Time" = "屏幕使用时间";
 "See and add your Reminders." = "查看并添加提醒事项。";
 "See how long you use each app. This stays on your Mac." = "查看每个 App 的使用时长。数据只留在你的 Mac 上。";
@@ -287,6 +291,7 @@
 "Turn On" = "打开";
 "Turn On Camera" = "打开摄像头";
 "Turn off display" = "关闭显示器";
+"Type a command…" = "输入命令…";
 "Under a minute" = "不到一分钟";
 "Undo" = "撤销";
 "Unknown" = "未知";

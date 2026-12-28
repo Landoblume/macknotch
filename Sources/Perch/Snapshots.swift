@@ -53,6 +53,12 @@ enum Snapshots {
             state.hovered = .agents
         }
         try scene("hover-last", in: folder) { model, state in state.hovered = model.modules.visible.last }
+        for (name, query) in [("ready", ""), ("module", "ti"), ("timer", "25"), ("text", "Buy milk")] {
+            try scene("command-\(name)", in: folder) { _, state in
+                state.takesCommands = true
+                state.query = query
+            }
+        }
         for style in Theme.Style.allCases where style != .classic {
             try scene("theme-\(style.rawValue)", in: folder) { model, _ in
                 model.theme.style = style

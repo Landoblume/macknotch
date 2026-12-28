@@ -24,6 +24,7 @@
 "Add a task" = "Dodaj zadanie";
 "Add apps" = "Dodaj aplikacje";
 "Add your favorite apps" = "Dodaj ulubione aplikacje";
+"Add “%@” to Tasks" = "Dodaj „%@” do zadań";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Dodaje hooki do ustawień Claude Code i zachowuje kopię poprzednich.";
 "AirDrop" = "AirDrop";
 "Album Art" = "Okładka";
@@ -37,6 +38,7 @@
 "Archive" = "Archiwum";
 "Ask" = "Zapytaj";
 "Ask anything" = "Zapytaj o cokolwiek";
+"Ask the assistant “%@”" = "Zapytaj asystenta: „%@”";
 "Assistant" = "Asystent";
 "Battery" = "Bateria";
 "Battery not reported" = "Brak danych o baterii";
@@ -114,6 +116,7 @@
 "Focus" = "Skupienie";
 "Focus %lld min" = "Skupienie %lld min";
 "Focus Timer" = "Minutnik skupienia";
+"Focus for %@ minutes" = "Skupienie przez %@ min";
 "Fog" = "Mgła";
 "Forest" = "Las";
 "French" = "Francuski";
@@ -225,6 +228,7 @@
 "Right half" = "Prawa połowa";
 "Right third" = "Prawa trzecia część";
 "Same as macOS" = "Taki jak w macOS";
+"Save “%@” as a note" = "Zapisz „%@” jako notatkę";
 "Screen Time" = "Czas przed ekranem";
 "See and add your Reminders." = "Przeglądaj i dodawaj przypomnienia.";
 "See how long you use each app. This stays on your Mac." = "Zobacz, jak długo używasz każdej aplikacji. Dane zostają na Macu.";
@@ -287,6 +291,7 @@
 "Turn On" = "Włącz";
 "Turn On Camera" = "Włącz kamerę";
 "Turn off display" = "Wyłącz ekran";
+"Type a command…" = "Wpisz polecenie…";
 "Under a minute" = "Poniżej minuty";
 "Undo" = "Cofnij";
 "Unknown" = "Nieznane";

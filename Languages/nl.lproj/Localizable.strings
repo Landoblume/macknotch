@@ -24,6 +24,7 @@
 "Add a task" = "Taak toevoegen";
 "Add apps" = "Apps toevoegen";
 "Add your favorite apps" = "Voeg je favoriete apps toe";
+"Add “%@” to Tasks" = "‘%@’ toevoegen aan taken";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Voegt hooks toe aan de instellingen van Claude Code en bewaart een kopie van de oude.";
 "AirDrop" = "AirDrop";
 "Album Art" = "Albumhoes";
@@ -37,6 +38,7 @@
 "Archive" = "Archief";
 "Ask" = "Vraag";
 "Ask anything" = "Vraag maar raak";
+"Ask the assistant “%@”" = "Vraag de assistent: ‘%@’";
 "Assistant" = "Assistent";
 "Battery" = "Batterij";
 "Battery not reported" = "Batterij onbekend";
@@ -114,6 +116,7 @@
 "Focus" = "Focus";
 "Focus %lld min" = "Focus %lld min";
 "Focus Timer" = "Focustimer";
+"Focus for %@ minutes" = "%@ minuten focussen";
 "Fog" = "Mist";
 "Forest" = "Bos";
 "French" = "Frans";
@@ -225,6 +228,7 @@
 "Right half" = "Rechterhelft";
 "Right third" = "Rechter derde";
 "Same as macOS" = "Zelfde als macOS";
+"Save “%@” as a note" = "‘%@’ bewaren als notitie";
 "Screen Time" = "Schermtijd";
 "See and add your Reminders." = "Bekijk herinneringen en voeg ze toe.";
 "See how long you use each app. This stays on your Mac." = "Zie hoelang je elke app gebruikt. Dit blijft op je Mac.";
@@ -287,6 +291,7 @@
 "Turn On" = "Zet aan";
 "Turn On Camera" = "Zet camera aan";
 "Turn off display" = "Zet beeldscherm uit";
+"Type a command…" = "Typ een opdracht…";
 "Under a minute" = "Minder dan een minuut";
 "Undo" = "Herstel";
 "Unknown" = "Onbekend";

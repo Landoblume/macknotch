@@ -281,6 +281,12 @@ final class NotchState {
     var overlay: Overlay?
     /// The module icon the pointer is on.
     var hovered: NotchModule?
+    /// True when the keyboard opened the notch, so that typing finds commands.
+    var takesCommands = false
+    var query = ""
+    /// The highlighted command.
+    var selection = 0
+    @ObservationIgnored var close: () -> Void = {}
 
     init(geometry: NotchGeometry) {
         self.geometry = geometry

@@ -32,6 +32,7 @@ final class NotchController {
         container.addSubview(content)
         panel.contentView = container
         panel.onCancel = { [weak self] in self?.close() }
+        state.close = { [weak self] in self?.close() }
 
         container.onPointerEntered = { [weak self] in self?.startWatchingPointer() }
         container.onFilesOver = { [weak self] in self?.filesMoved() }
@@ -57,17 +58,21 @@ final class NotchController {
 
     // MARK: Opening and closing
 
-    /// Opens and stays open until toggled again, for the keyboard shortcut.
+    /// Opens ready for typing, and stays open until toggled again, for the keyboard shortcut.
     func toggle() {
         if state.isOpen {
             close()
         } else {
             state.isPinned = true
+            state.takesCommands = true
             show(.open)
+            panel.startTyping()
+            model.prepareCommands()
         }
     }
 
     func close() {
+        panel.stopTyping()
         state.isPinned = false
         show(.closed)
         machine.dismiss()
@@ -92,6 +97,8 @@ final class NotchController {
             if !isOpen {
                 state.overlay = nil
                 state.hovered = nil
+                state.takesCommands = false
+                state.query = ""
             }
         }
         if !isOpen { resizeForClosedState() }
