@@ -38,7 +38,7 @@ Also:
 - **Lock screen music.** Off by default.
 - **Languages:** English, Chinese, Dutch, French, German, Italian, Japanese, Korean, Polish,
   Portuguese, and Spanish.
-- **Color themes:** pick one in Settings, or choose your own color.
+- **Color themes:** pick one in Settings, choose your own color, or let it follow the album art.
 - Any module can open in its own window, and any module can be turned off.
 
 It also works on Macs and displays without a notch.
@@ -75,7 +75,7 @@ are left out.
   Sessions that are already open may need a restart. The prompt still shows in the terminal, and
   the first answer counts. The button also removes the hooks.
 - **Sessions:** the same hooks show which sessions need you, are working, or are done, and the
-  closed notch counts the ones that asked you something. A session shows up after its next event.
+  closed notch counts the ones that asked you something. **Go to Session** brings up its terminal. A session shows up after its next event.
   If you turned the prompts on in version 0.1.0, click **Show What Sessions Are Doing** once.
 - **Assistant:** uses the Claude Code you are already signed in to, so it counts toward your
   Claude plan. Pick a session to ask with what it knows. The session itself is not changed, and

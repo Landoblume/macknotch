@@ -26,6 +26,7 @@
 "Add your favorite apps" = "添加常用 App";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "在 Claude Code 的设置中添加钩子，并保留原设置的副本。";
 "AirDrop" = "AirDrop";
+"Album Art" = "专辑封面";
 "All day" = "全天";
 "All done." = "全部完成。";
 "All modules are off. Turn some on in Settings." = "所有模块均已关闭。请在设置中打开。";
@@ -123,6 +124,7 @@
 "Get Ollama" = "获取 Ollama";
 "Get Version %@" = "获取版本 %@";
 "Give the token read access only. It is kept in your keychain." = "只给令牌读取权限。它保存在你的钥匙串中。";
+"Go to Session" = "前往会话";
 "Grape" = "葡萄";
 "Health" = "健康";
 "Humidity %lld%%  Wind %lld %@" = "湿度 %lld%%  风速 %lld %@";

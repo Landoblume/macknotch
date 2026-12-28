@@ -58,6 +58,9 @@ final class AppModel {
         }
     }
     var theme: Theme { didSet { Saved.save(theme, "theme") } }
+    /// The strongest color of the current cover, when the theme follows it.
+    var coverColor: ThemeColor?
+    var accent: ThemeColor? { theme.style == .albumArt ? coverColor?.readableOnBlack : theme.accent }
     var prompterText: String { didSet { UserDefaults.standard.set(prompterText, forKey: "prompterText") } }
 
     /// The time the closed notch goes by. Moves every second during a timer, else every 15.
@@ -98,6 +101,20 @@ final class AppModel {
         snapsWindows = flag("snapsWindows", default: false)
         theme = Saved.load(Theme.self, "theme") ?? Theme()
         prompterText = defaults.string(forKey: "prompterText") ?? ""
+    }
+
+    /// The cover to take the theme's color from, if it follows the music.
+    var coverToMatch: URL? { theme.style == .albumArt && !isPreview ? media.nowPlaying?.artworkURL : nil }
+
+    func matchCover() async {
+        guard !isPreview else { return }
+        guard let cover = coverToMatch else {
+            coverColor = nil
+            return
+        }
+        // The last color stays until the new one is known, so that it does not flash.
+        let color = await strongestColor(of: cover)
+        if !Task.isCancelled { coverColor = color }
     }
 
     private func save(_ value: Bool, _ key: String) {

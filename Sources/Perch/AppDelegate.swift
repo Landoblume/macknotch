@@ -125,6 +125,6 @@ private struct ModuleWindowStyle: ViewModifier {
             .background(ThemeGlow())
             .background(.black)
             .environment(\.colorScheme, .dark)
-            .theme(model.theme)
+            .theme(model.accent)
     }
 }

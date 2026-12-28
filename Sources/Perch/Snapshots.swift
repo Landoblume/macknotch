@@ -54,7 +54,10 @@ enum Snapshots {
         }
         try scene("hover-last", in: folder) { model, state in state.hovered = model.modules.visible.last }
         for style in Theme.Style.allCases where style != .classic {
-            try scene("theme-\(style.rawValue)", in: folder) { model, _ in model.theme.style = style }
+            try scene("theme-\(style.rawValue)", in: folder) { model, _ in
+                model.theme.style = style
+                model.coverColor = ThemeColor(red: 0.8, green: 0.25, blue: 0.85)
+            }
         }
         for (index, module) in NotchModule.allCases.enumerated() {
             try scene(String(format: "module-%02d-%@", index + 1, module.rawValue), in: folder) { model, _ in
@@ -213,6 +216,7 @@ enum Snapshots {
                 """
             var session = AgentSession(id: title, log: log, updatedAt: now.addingTimeInterval(-age))
             session?.state = state
+            session?.process = state == .done ? nil : 1
             return session
         }
         model.approvals.isInstalled = true

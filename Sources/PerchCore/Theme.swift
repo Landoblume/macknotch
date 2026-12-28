@@ -21,7 +21,7 @@ public struct ThemeColor: Codable, Equatable, Sendable {
     }
 
     /// The same color, with only as much white as it needs to be easy to see on black.
-    var readableOnBlack: ThemeColor {
+    public var readableOnBlack: ThemeColor {
         var color = self
         // 0.2 gives a contrast of 5 to 1.
         for step in 1...20 where color.luminance < 0.2 {
@@ -34,6 +34,34 @@ public struct ThemeColor: Codable, Equatable, Sendable {
     }
 }
 
+extension ThemeColor {
+    /// The strongest color of a picture, or nil if it is all about gray. An average of every pixel
+    /// would be a muddy brown for most covers.
+    public init?(strongestIn pixels: [ThemeColor]) {
+        var groups = [(weight: Double, red: Double, green: Double, blue: Double)](repeating: (0, 0, 0, 0), count: 12)
+        for pixel in pixels {
+            let high = max(pixel.red, pixel.green, pixel.blue)
+            let range = high - min(pixel.red, pixel.green, pixel.blue)
+            guard range > 0.15 else { continue }
+            var hue = switch high {
+            case pixel.red: (pixel.green - pixel.blue) / range
+            case pixel.green: (pixel.blue - pixel.red) / range + 2
+            default: (pixel.red - pixel.green) / range + 4
+            }
+            if hue < 0 { hue += 6 }
+            let group = Int((hue * 2).rounded()) % groups.count
+            groups[group].weight += range
+            groups[group].red += pixel.red * range
+            groups[group].green += pixel.green * range
+            groups[group].blue += pixel.blue * range
+        }
+        guard let best = groups.max(by: { $0.weight < $1.weight }), best.weight > Double(pixels.count) * 0.01 else {
+            return nil
+        }
+        self.init(red: best.red / best.weight, green: best.green / best.weight, blue: best.blue / best.weight)
+    }
+}
+
 /// The colors of the notch and the module windows.
 public struct Theme: Codable, Equatable, Sendable {
     public enum Style: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -43,6 +71,7 @@ public struct Theme: Codable, Equatable, Sendable {
         case sunset
         case candy
         case grape
+        case albumArt
         case custom
 
         public var id: String { rawValue }
@@ -57,6 +86,7 @@ public struct Theme: Codable, Equatable, Sendable {
             case .sunset: "Sunset"
             case .candy: "Candy"
             case .grape: "Grape"
+            case .albumArt: "Album Art"
             case .custom: "Custom"
             }
         }
@@ -71,10 +101,10 @@ public struct Theme: Codable, Equatable, Sendable {
         self.custom = custom
     }
 
-    /// Nil for the classic black and white look.
+    /// Nil for the classic black and white look, and for album art, which depends on the music.
     public var accent: ThemeColor? {
         switch style {
-        case .classic: nil
+        case .classic, .albumArt: nil
         case .ocean: ThemeColor(red: 0.25, green: 0.68, blue: 1)
         case .forest: ThemeColor(red: 0.36, green: 0.83, blue: 0.5)
         case .sunset: ThemeColor(red: 1, green: 0.55, blue: 0.3)

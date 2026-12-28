@@ -2,6 +2,10 @@ import Foundation
 
 /// How the row of module icons moves.
 public enum DockMotion {
+    /// Room above the icons for the name of the one the pointer is on. Below them the pointer
+    /// would cover it, and higher up a physical notch would.
+    public static let labelHeight = 18.0
+
     /// Seconds an icon waits before it appears. They spread from the middle, where the notch is,
     /// and the last one starts at the same time however many there are.
     public static func delay(at index: Int, of count: Int) -> Double {

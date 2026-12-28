@@ -26,6 +26,7 @@
 "Add your favorite apps" = "즐겨 쓰는 앱을 추가하세요";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Claude Code 설정에 훅을 추가하고 이전 설정의 사본을 보관합니다.";
 "AirDrop" = "AirDrop";
+"Album Art" = "앨범 아트";
 "All day" = "하루 종일";
 "All done." = "모두 완료했습니다.";
 "All modules are off. Turn some on in Settings." = "모든 모듈이 꺼져 있습니다. 설정에서 켜세요.";
@@ -123,6 +124,7 @@
 "Get Ollama" = "Ollama 받기";
 "Get Version %@" = "버전 %@ 받기";
 "Give the token read access only. It is kept in your keychain." = "토큰에는 읽기 권한만 주세요. 키체인에 보관됩니다.";
+"Go to Session" = "세션으로 이동";
 "Grape" = "포도";
 "Health" = "건강";
 "Humidity %lld%%  Wind %lld %@" = "습도 %lld%%  바람 %lld %@";

@@ -9,6 +9,7 @@ public enum AgentState: Int, Comparable, Sendable {
 
 /// The last thing that a running session's hooks told Perch.
 public struct AgentStatus: Equatable, Sendable {
+    public var process: Int32?
     public var sessionID: String
     /// The session's log file.
     public var log: String

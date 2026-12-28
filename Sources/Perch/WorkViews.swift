@@ -182,6 +182,34 @@ private struct ReviewAccountsView: View {
 
 // MARK: Claude Code
 
+/// Sends out rings while a session needs the user, and breathes while one works.
+private struct StatusDot: View {
+    let state: AgentState
+    @State private var isPulsing = false
+    @Environment(\.animatesContent) private var animatesContent
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+
+    var body: some View {
+        let color: Color = state == .needsYou ? .orange : state == .working ? .green : .gray
+        Circle()
+            .fill(color)
+            .opacity(state == .working && isPulsing ? 0.35 : 1)
+            .background {
+                if state == .needsYou {
+                    Circle().fill(color).scaleEffect(isPulsing ? 2.6 : 1).opacity(isPulsing ? 0 : 0.7)
+                }
+            }
+            .frame(width: 8, height: 8)
+            .onAppear {
+                guard state != .done, animatesContent, !reducesMotion else { return }
+                withAnimation(
+                    state == .needsYou ? .easeOut(duration: 1.3).repeatForever(autoreverses: false)
+                        : .easeInOut(duration: 0.9).repeatForever()
+                ) { isPulsing = true }
+            }
+    }
+}
+
 struct AgentsView: View {
     let agents: AgentsStore
     let approvals: ApprovalsStore
@@ -227,7 +255,7 @@ struct AgentsView: View {
         // Without hooks, a log that just changed is the only sign of work.
         let state = session.state ?? (age < 30 ? .working : .done)
         return HStack(spacing: 10) {
-            Circle().fill(state == .needsYou ? .orange : state == .working ? .green : .gray).frame(width: 8, height: 8)
+            StatusDot(state: state).id(state)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(verbatim: session.title ?? session.project).fontWeight(.semibold)
@@ -246,10 +274,21 @@ struct AgentsView: View {
             }
             .font(.caption)
             .fixedSize()
-            Button("Show Folder") { NSWorkspace.shared.open(URL(fileURLWithPath: session.folder)) }
+            if let process = session.process {
+                Button("Go to Session") {
+                    if !SessionJump.open(process) { showFolder(session) }
+                }
+            } else {
+                Button("Show Folder") { showFolder(session) }
+            }
         }
+        .contextMenu { Button("Show Folder") { showFolder(session) } }
         .padding(8)
         .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 9))
+    }
+
+    private func showFolder(_ session: AgentSession) {
+        NSWorkspace.shared.open(URL(fileURLWithPath: session.folder))
     }
 
     /// The project and branch, without what the title already says.

@@ -28,7 +28,8 @@ struct NotchView: View {
         .animation(.spring(duration: 0.3), value: activity == nil)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
-        .theme(model.theme)
+        .theme(model.accent)
+        .task(id: model.coverToMatch) { await model.matchCover() }
     }
 }
 
@@ -60,7 +61,7 @@ private struct LiveStrip: View {
         case .notice(let symbol, _): Image(systemName: symbol)
         case .timer(let timer): Image(systemName: timer.session == .work ? "timer" : "cup.and.saucer.fill")
         case .event(let event): Image(systemName: event.joinURL == nil ? "calendar" : "video.fill")
-        case .waiting: Image(systemName: "questionmark.bubble.fill").foregroundStyle(.orange)
+        case .waiting: Image(systemName: "questionmark.bubble.fill").foregroundStyle(.orange).symbolEffect(.pulse)
         case .media(let track): Artwork(url: track.artworkURL, cornerRadius: 4).frame(width: 20, height: 20)
         }
     }
@@ -110,7 +111,7 @@ private struct OpenNotch: View {
                 TileOverlay(overlay: overlay)
             } else {
                 header.frame(height: state.geometry.notchSize.height)
-                NotchDock(model: model, state: state).padding(.top, 4)
+                NotchDock(model: model, state: state).padding(.top, DockMotion.labelHeight)
                 Group {
                     if let module = model.modules.current {
                         // A new identity for each module, so that it slides in like the first one.

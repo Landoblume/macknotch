@@ -1,4 +1,5 @@
 import AppKit
+import ImageIO
 import PerchCore
 import SwiftUI
 
@@ -34,14 +35,41 @@ extension EnvironmentValues {
 }
 
 extension View {
-    func theme(_ theme: Theme) -> some View {
-        environment(\.accent, theme.accent?.color).tint(theme.accent?.color)
+    func theme(_ accent: ThemeColor?) -> some View {
+        environment(\.accent, accent?.color).tint(accent?.color)
     }
 
     /// Slides the view into place when it first appears, after a short wait.
     func reveal(after delay: Double = 0, from offset: CGSize = CGSize(width: 0, height: 10)) -> some View {
         modifier(Reveal(delay: delay, offset: offset))
     }
+}
+
+/// Loads a cover and finds its strongest color. A small copy is enough for that.
+func strongestColor(of cover: URL) async -> ThemeColor? {
+    guard let (data, _) = try? await URLSession.shared.data(from: cover) else { return nil }
+    return await Task.detached(priority: .utility) {
+        let side = 32
+        let options = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: side,
+        ] as CFDictionary
+        var bytes = [UInt8](repeating: 0, count: side * side * 4)
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options),
+              let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        let isDrawn = bytes.withUnsafeMutableBytes { buffer in
+            guard let context = CGContext(
+                data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+                space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+            ) else { return false }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
+            return true
+        }
+        guard isDrawn else { return nil }
+        return ThemeColor(strongestIn: stride(from: 0, to: bytes.count, by: 4).map {
+            ThemeColor(red: Double(bytes[$0]) / 255, green: Double(bytes[$0 + 1]) / 255, blue: Double(bytes[$0 + 2]) / 255)
+        })
+    }.value
 }
 
 private struct Reveal: ViewModifier {
@@ -68,16 +96,21 @@ struct ThemeGlow: View {
     @Environment(\.accent) private var accent
 
     var body: some View {
-        if let accent {
-            LinearGradient(
-                stops: [
-                    .init(color: .clear, location: 0.15), .init(color: accent.opacity(0.08), location: 0.6),
-                    .init(color: accent.opacity(0.26), location: 1),
-                ],
-                startPoint: .top, endPoint: .bottom
-            )
-            .allowsHitTesting(false)
+        ZStack {
+            if let accent { glow(accent) }
         }
+        .animation(.easeInOut(duration: 0.6), value: accent)
+    }
+
+    private func glow(_ accent: Color) -> some View {
+        LinearGradient(
+            stops: [
+                .init(color: .clear, location: 0.15), .init(color: accent.opacity(0.08), location: 0.6),
+                .init(color: accent.opacity(0.26), location: 1),
+            ],
+            startPoint: .top, endPoint: .bottom
+        )
+        .allowsHitTesting(false)
     }
 }
 
@@ -103,10 +136,13 @@ struct ThemePicker: View {
         return Button { theme.style = style } label: {
             VStack(spacing: 5) {
                 Circle()
-                    .fill(LinearGradient(colors: [.black, accent], startPoint: .top, endPoint: .bottom))
+                    .fill(LinearGradient(
+                        colors: style == .albumArt ? [.purple, .pink, .orange] : [.black, accent],
+                        startPoint: .top, endPoint: .bottom
+                    ))
                     .overlay {
-                        if style == .custom {
-                            Image(systemName: "eyedropper").font(.caption).foregroundStyle(.white).shadow(radius: 1)
+                        if style == .custom || style == .albumArt {
+                            Image(systemName: style == .custom ? "eyedropper" : "music.note").font(.caption).foregroundStyle(.white).shadow(radius: 1)
                         }
                     }
                     .frame(width: 28, height: 28)

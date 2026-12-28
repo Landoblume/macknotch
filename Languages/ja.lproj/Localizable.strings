@@ -26,6 +26,7 @@
 "Add your favorite apps" = "よく使うアプリを追加";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Claude Codeの設定にフックを追加し、元の設定のコピーを残します。";
 "AirDrop" = "AirDrop";
+"Album Art" = "アルバムアート";
 "All day" = "終日";
 "All done." = "すべて完了しました。";
 "All modules are off. Turn some on in Settings." = "すべてのモジュールがオフです。設定でオンにしてください。";
@@ -123,6 +124,7 @@
 "Get Ollama" = "Ollamaを入手";
 "Get Version %@" = "バージョン%@を入手";
 "Give the token read access only. It is kept in your keychain." = "トークンには読み取り権限だけを付けてください。キーチェーンに保存されます。";
+"Go to Session" = "セッションへ移動";
 "Grape" = "グレープ";
 "Health" = "健康";
 "Humidity %lld%%  Wind %lld %@" = "湿度 %lld%%  風 %lld %@";

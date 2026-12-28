@@ -62,6 +62,8 @@ public struct AgentSession: Equatable, Identifiable, Sendable {
     public var branch: String?
     /// Nil if Perch has not heard from it, because its hooks are off or it has ended.
     public var state: AgentState?
+    /// The Claude Code process, while it runs and Perch hears from it.
+    public var process: Int32?
     /// When Claude last wrote something or used a tool.
     var lastActivity: Date?
     var lastToolResult: Date?

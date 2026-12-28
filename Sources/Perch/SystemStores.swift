@@ -131,7 +131,9 @@ final class AgentsStore {
 
     nonisolated private static func withState(_ session: AgentSession, _ statuses: [String: AgentStatus]) -> AgentSession {
         var session = session
-        session.state = statuses[session.sessionID]?.state(in: session)
+        let status = statuses[session.sessionID]
+        session.state = status?.state(in: session)
+        session.process = session.state == nil ? nil : status?.process
         return session
     }
 
@@ -151,7 +153,8 @@ final class AgentsStore {
             // Not from a URL's cached values, because the file is replaced again and again.
             let date = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.modificationDate] as? Date
             guard let date, let input = try? Data(contentsOf: file),
-                  let status = AgentStatus(hookInput: input, date: date) else { continue }
+                  var status = AgentStatus(hookInput: input, date: date) else { continue }
+            status.process = process
             if let other = statuses[status.sessionID], other.date > status.date { continue }
             statuses[status.sessionID] = status
         }

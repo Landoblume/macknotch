@@ -67,7 +67,7 @@ struct IconBounds: PreferenceKey {
     }
 }
 
-/// The name of the icon the pointer is on, just below it.
+/// The name of the icon the pointer is on, just above it.
 struct DockLabel: View {
     let module: NotchModule
     let icon: CGRect
@@ -76,14 +76,13 @@ struct DockLabel: View {
     var body: some View {
         LabelPlacement(icon: icon) {
             Text(module.title)
-                .font(.caption.weight(.semibold))
+                .font(.system(size: 10.5, weight: .semibold))
                 .foregroundStyle(.black)
                 .lineLimit(1)
                 .fixedSize()
-                .padding(.horizontal, 9)
-                .padding(.vertical, 4)
+                .padding(.horizontal, 8)
+                .frame(height: DockMotion.labelHeight - 2)
                 .background(accent ?? .white, in: Capsule())
-                .shadow(color: .black.opacity(0.6), radius: 6, y: 2)
         }
         .allowsHitTesting(false)
         // The icon already says its name to VoiceOver.
@@ -103,7 +102,7 @@ private struct LabelPlacement: Layout {
             let start = DockMotion.labelStart(
                 center: icon.midX, width: label.sizeThatFits(.unspecified).width, available: bounds.width
             )
-            label.place(at: CGPoint(x: bounds.minX + start, y: bounds.minY + icon.maxY + 5), proposal: .unspecified)
+            label.place(at: CGPoint(x: bounds.minX + start, y: bounds.minY + icon.minY), anchor: .bottomLeading, proposal: .unspecified)
         }
     }
 }

@@ -26,6 +26,7 @@
 "Add your favorite apps" = "Añade tus apps favoritas";
 "Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Añade hooks a los ajustes de Claude Code y guarda una copia de los anteriores.";
 "AirDrop" = "AirDrop";
+"Album Art" = "Portada";
 "All day" = "Todo el día";
 "All done." = "Todo listo.";
 "All modules are off. Turn some on in Settings." = "Todos los módulos están desactivados. Activa alguno en Ajustes.";
@@ -123,6 +124,7 @@
 "Get Ollama" = "Obtener Ollama";
 "Get Version %@" = "Obtener la versión %@";
 "Give the token read access only. It is kept in your keychain." = "Da al token solo acceso de lectura. Se guarda en tu llavero.";
+"Go to Session" = "Ir a la sesión";
 "Grape" = "Uva";
 "Health" = "Salud";
 "Humidity %lld%%  Wind %lld %@" = "Humedad %lld%%  Viento %lld %@";
