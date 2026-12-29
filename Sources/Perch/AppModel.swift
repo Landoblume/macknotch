@@ -57,6 +57,10 @@ final class AppModel {
             mediaKeys.setEnabled(handlesMediaKeys)
         }
     }
+    var theme: Theme { didSet { Saved.save(theme, "theme") } }
+    /// The strongest color of the current cover, when the theme follows it.
+    var coverColor: ThemeColor?
+    var accent: ThemeColor? { theme.style == .albumArt ? coverColor?.readableOnBlack : theme.accent }
     var prompterText: String { didSet { UserDefaults.standard.set(prompterText, forKey: "prompterText") } }
 
     /// The time the closed notch goes by. Moves every second during a timer, else every 15.
@@ -76,6 +80,7 @@ final class AppModel {
     @ObservationIgnored private var dueProfile: UUID?
     @ObservationIgnored private var ticks = 0
     @ObservationIgnored private var offeredMeeting: String?
+    @ObservationIgnored private var offeredSessions: Set<String> = []
 
     init(isPreview: Bool = false) {
         self.isPreview = isPreview
@@ -94,7 +99,22 @@ final class AppModel {
         usesAllDisplays = flag("usesAllDisplays", default: false)
         shortcutEnabled = flag("shortcutEnabled", default: true)
         snapsWindows = flag("snapsWindows", default: false)
+        theme = Saved.load(Theme.self, "theme") ?? Theme()
         prompterText = defaults.string(forKey: "prompterText") ?? ""
+    }
+
+    /// The cover to take the theme's color from, if it follows the music.
+    var coverToMatch: URL? { theme.style == .albumArt && !isPreview ? media.nowPlaying?.artworkURL : nil }
+
+    func matchCover() async {
+        guard !isPreview else { return }
+        guard let cover = coverToMatch else {
+            coverColor = nil
+            return
+        }
+        // The last color stays until the new one is known, so that it does not flash.
+        let color = await strongestColor(of: cover)
+        if !Task.isCancelled { coverColor = color }
     }
 
     private func save(_ value: Bool, _ key: String) {
@@ -131,6 +151,12 @@ final class AppModel {
         notifications.onNew = { [weak self] in
             self?.showNotice(symbol: "bell.badge.fill", text: NotificationsStore.appName($0), seconds: 4)
         }
+        agents.onWaiting = { [weak self] session in
+            // A permission prompt has its own place in the notch.
+            guard let self, modules.enabled.contains(.agents),
+                  !approvals.requests.contains(where: { $0.sessionID == session.sessionID }) else { return }
+            showNotice(symbol: "questionmark.bubble.fill", text: session.project, seconds: 4)
+        }
         media.start()
         calendar.start()
         tasks.start()
@@ -166,6 +192,7 @@ final class AppModel {
             notice: notice,
             timer: modules.enabled.contains(.timer) ? timer.timer : nil,
             events: modules.enabled.contains(.calendar) ? calendar.reminders : [],
+            waiting: modules.enabled.contains(.agents) ? agents.waiting.count : 0,
             media: modules.enabled.contains(.media) ? media.nowPlaying : nil,
             now: now
         )
@@ -185,6 +212,10 @@ final class AppModel {
             // Only once for each meeting, so that the user can still go elsewhere.
             offeredMeeting = key
             modules.select(.calendar)
+        } else if showsModule, case .waiting = activity {
+            let sessions = Set(agents.waiting.map(\.id))
+            if !sessions.isSubset(of: offeredSessions) { modules.select(.agents) }
+            offeredSessions = sessions
         }
     }
 
@@ -204,7 +235,10 @@ final class AppModel {
         approvals.check()
         // Starts once the user has given permission.
         if handlesMediaKeys { mediaKeys.setEnabled(true) }
-        if ticks % 3 == 0 { Task { await notifications.check() } }
+        if ticks % 3 == 0 {
+            Task { await notifications.check() }
+            if approvals.showsStatus || !agents.waiting.isEmpty { Task { await agents.check() } }
+        }
         if ticks % 60 == 1 {
             Task { await updates.checkIfDue(date) }
             let due = profiles.first { $0.isDue(at: Calendar.current.component(.hour, from: date)) }?.id
@@ -245,6 +279,14 @@ final class NotchState {
     var isOpen = false
     var isPinned = false
     var overlay: Overlay?
+    /// The module icon the pointer is on.
+    var hovered: NotchModule?
+    /// True when the keyboard opened the notch, so that typing finds commands.
+    var takesCommands = false
+    var query = ""
+    /// The highlighted command.
+    var selection = 0
+    @ObservationIgnored var close: () -> Void = {}
 
     init(geometry: NotchGeometry) {
         self.geometry = geometry

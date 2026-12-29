@@ -15,6 +15,7 @@ struct NotchView: View {
         ZStack(alignment: .top) {
             shape.fill(.black)
             if state.isOpen {
+                ThemeGlow().transition(.opacity)
                 OpenNotch(model: model, state: state)
                     .transition(.opacity)
             } else if let activity {
@@ -27,6 +28,8 @@ struct NotchView: View {
         .animation(.spring(duration: 0.3), value: activity == nil)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
+        .theme(model.accent)
+        .task(id: model.coverToMatch) { await model.matchCover() }
     }
 }
 
@@ -35,6 +38,7 @@ private struct LiveStrip: View {
     let activity: LiveActivity
     let now: Date
     let wingWidth: CGFloat
+    @Environment(\.accent) private var accent
 
     var body: some View {
         HStack(spacing: 0) {
@@ -57,6 +61,7 @@ private struct LiveStrip: View {
         case .notice(let symbol, _): Image(systemName: symbol)
         case .timer(let timer): Image(systemName: timer.session == .work ? "timer" : "cup.and.saucer.fill")
         case .event(let event): Image(systemName: event.joinURL == nil ? "calendar" : "video.fill")
+        case .waiting: Image(systemName: "questionmark.bubble.fill").foregroundStyle(.orange).symbolEffect(.pulse)
         case .media(let track): Artwork(url: track.artworkURL, cornerRadius: 4).frame(width: 20, height: 20)
         }
     }
@@ -72,12 +77,14 @@ private struct LiveStrip: View {
             } else {
                 Text("Now")
             }
+        case .waiting(let count): Text(verbatim: "\(count)")
         case .media:
             // The animation dims parts of the icon, so a still copy behind it keeps it readable.
             ZStack {
-                Image(systemName: "waveform").foregroundStyle(.white.opacity(0.6))
+                Image(systemName: "waveform").opacity(0.6)
                 Image(systemName: "waveform").symbolEffect(.variableColor.iterative)
             }
+            .foregroundStyle(accent ?? .white)
         }
     }
 
@@ -87,6 +94,7 @@ private struct LiveStrip: View {
         case .notice(_, let text): "\(text)"
         case .timer(let timer): "\(timer.session.title), \(durationText(timer.remaining(at: now))) left"
         case .event(let event): "\(event.title), \(Agenda.relativeLabel(for: event, now: now))"
+        case .waiting(let count): "Claude Code sessions waiting for you: \(count)"
         case .media(let track): "Playing \(track.title) by \(track.artist)"
         }
     }
@@ -103,10 +111,13 @@ private struct OpenNotch: View {
                 TileOverlay(overlay: overlay)
             } else {
                 header.frame(height: state.geometry.notchSize.height)
-                dock.padding(.top, 4)
+                NotchDock(model: model, state: state).padding(.top, DockMotion.labelHeight)
                 Group {
-                    if let module = model.modules.current {
-                        ModuleContent(module: module, model: model)
+                    if !state.query.isEmpty {
+                        CommandList(model: model, state: state)
+                    } else if let module = model.modules.current {
+                        // A new identity for each module, so that it slides in like the first one.
+                        ModuleContent(module: module, model: model).reveal(after: 0.05).id(module)
                     } else {
                         Placeholder(symbol: "square.dashed", text: "All modules are off. Turn some on in Settings.")
                     }
@@ -117,14 +128,28 @@ private struct OpenNotch: View {
                 .padding(.bottom, 14)
             }
         }
+        .overlayPreferenceValue(IconBounds.self) { icons in
+            GeometryReader { proxy in
+                if let hovered = state.hovered, let icon = icons[hovered] {
+                    DockLabel(module: hovered, icon: proxy[icon]).transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.1), value: state.hovered)
+        }
     }
 
     /// Keeps clear of the middle, where a physical notch would hide it.
     private var header: some View {
         HStack(spacing: 2) {
-            Text(model.modules.current?.title ?? AppInfo.name)
-                .font(.headline)
-                .foregroundStyle(.white)
+            Group {
+                if state.takesCommands {
+                    CommandField(model: model, state: state)
+                        .frame(width: (state.geometry.openSize.width - state.geometry.notchSize.width) / 2 - 30)
+                } else {
+                    Text(model.modules.current?.title ?? AppInfo.name).foregroundStyle(.white)
+                }
+            }
+            .font(.headline)
             Spacer(minLength: state.geometry.notchSize.width)
             if let module = model.modules.current {
                 button("macwindow", "Open in a window") {
@@ -150,29 +175,6 @@ private struct OpenNotch: View {
         .foregroundStyle(.white.opacity(0.7))
         .help(label)
         .accessibilityLabel(label)
-    }
-
-    private var dock: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 2) {
-                ForEach(model.modules.visible) { module in
-                    let isCurrent = module == model.modules.current
-                    Button { model.modules.select(module) } label: {
-                        Image(systemName: module.symbolName)
-                            .frame(width: 32, height: 26)
-                            .background(.white.opacity(isCurrent ? 0.2 : 0), in: Capsule())
-                            .contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.white.opacity(isCurrent ? 1 : 0.6))
-                    .help(module.title)
-                    .accessibilityLabel(module.title)
-                    .accessibilityAddTraits(isCurrent ? .isSelected : [])
-                }
-            }
-            .padding(.horizontal, 14)
-        }
-        .frame(height: 26)
     }
 }
 

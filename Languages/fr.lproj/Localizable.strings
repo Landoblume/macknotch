@@ -19,14 +19,15 @@
 "%lld of %lld focus sessions done" = "%lld sessions sur %lld terminées";
 "%lld seconds left" = "Encore %lld secondes";
 "1 event left" = "Encore 1 événement";
-"Active" = "Active";
 "Add" = "Ajouter";
 "Add a glass" = "Ajouter un verre";
 "Add a task" = "Ajouter une tâche";
 "Add apps" = "Ajouter des apps";
 "Add your favorite apps" = "Ajoutez vos apps préférées";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Ajoute un hook aux réglages de Claude Code et garde une copie des anciens.";
+"Add “%@” to Tasks" = "Ajouter « %@ » aux tâches";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Ajoute des hooks aux réglages de Claude Code et garde une copie des anciens.";
 "AirDrop" = "AirDrop";
+"Album Art" = "Pochette";
 "All day" = "Toute la journée";
 "All done." = "Tout est fait.";
 "All modules are off. Turn some on in Settings." = "Tous les modules sont désactivés. Activez-en dans les réglages.";
@@ -37,6 +38,7 @@
 "Archive" = "Archive";
 "Ask" = "Demander";
 "Ask anything" = "Posez une question";
+"Ask the assistant “%@”" = "Demander à l’assistant : « %@ »";
 "Assistant" = "Assistant";
 "Battery" = "Batterie";
 "Battery not reported" = "Batterie non indiquée";
@@ -51,6 +53,7 @@
 "Breathe out" = "Expirez";
 "Calendar" = "Calendrier";
 "Cancel" = "Annuler";
+"Candy" = "Bonbon";
 "Case" = "Boîtier";
 "Center third" = "Tiers central";
 "Chat" = "Discussion";
@@ -62,9 +65,11 @@
 "Choose a city" = "Choisir une ville";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "Choisissez le fichier texte que votre raccourci iPhone enregistre dans iCloud Drive.";
 "City" = "Ville";
+"Classic" = "Classique";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code n’a pas répondu.";
-"Claude Code sessions from the last day show up here." = "Les sessions Claude Code du dernier jour s’affichent ici.";
+"Open Claude Code sessions show up here." = "Les sessions Claude Code ouvertes s’affichent ici.";
+"Claude Code sessions waiting for you: %lld" = "Sessions Claude Code qui vous attendent : %lld";
 "Claude Code waits for your answer in %@" = "Claude Code attend votre réponse dans %@";
 "Claude Code was not found on this Mac." = "Claude Code est introuvable sur ce Mac.";
 "Claude Code's questions show up here and in the terminal." = "Les questions de Claude Code s’affichent ici et dans le terminal.";
@@ -75,6 +80,8 @@
 "Close Window" = "Fermer la fenêtre";
 "Cloudy" = "Nuageux";
 "Code Reviews" = "Revues de code";
+"Color" = "Couleur";
+"Color Theme" = "Thème de couleur";
 "Complete %@" = "Terminer %@";
 "Connect" = "Connecter";
 "Connect Calendar" = "Connecter le calendrier";
@@ -85,6 +92,7 @@
 "Copy" = "Copier";
 "Copy again" = "Copier à nouveau";
 "Could not change this: %@" = "Modification impossible : %@";
+"Custom" = "Perso";
 "Cut" = "Couper";
 "Dark mode" = "Mode sombre";
 "Dashboard" = "Tableau de bord";
@@ -108,7 +116,9 @@
 "Focus" = "Concentration";
 "Focus %lld min" = "Concentration %lld min";
 "Focus Timer" = "Minuteur";
+"Focus for %@ minutes" = "Se concentrer %@ minutes";
 "Fog" = "Brouillard";
+"Forest" = "Forêt";
 "French" = "Français";
 "From" = "De";
 "General" = "Général";
@@ -117,6 +127,8 @@
 "Get Ollama" = "Obtenir Ollama";
 "Get Version %@" = "Obtenir la version %@";
 "Give the token read access only. It is kept in your keychain." = "Donnez au jeton un accès en lecture seule. Il est conservé dans votre trousseau.";
+"Go to Session" = "Aller à la session";
+"Grape" = "Raisin";
 "Health" = "Santé";
 "Humidity %lld%%  Wind %lld %@" = "Humidité %lld%%  Vent %lld %@";
 "In %@ days" = "Dans %@ jours";
@@ -156,6 +168,7 @@
 "Move" = "Bougez";
 "Muted" = "Muet";
 "Name" = "Nom";
+"Needs you" = "A besoin de vous";
 "New Note" = "Nouvelle note";
 "New Profile" = "Nouveau profil";
 "New chat" = "Nouvelle discussion";
@@ -175,6 +188,7 @@
 "Notifications" = "Notifications";
 "Now" = "Maintenant";
 "Now playing" = "En cours de lecture";
+"Ocean" = "Océan";
 "Open System Settings" = "Ouvrir Réglages Système";
 "Open at login" = "Ouvrir à la connexion";
 "Open in a window" = "Ouvrir dans une fenêtre";
@@ -214,6 +228,7 @@
 "Right half" = "Moitié droite";
 "Right third" = "Tiers droit";
 "Same as macOS" = "Identique à macOS";
+"Save “%@” as a note" = "Enregistrer « %@ » comme note";
 "Screen Time" = "Temps d’écran";
 "See and add your Reminders." = "Consultez et ajoutez vos rappels.";
 "See how long you use each app. This stays on your Mac." = "Voyez combien de temps vous utilisez chaque app. Cela reste sur votre Mac.";
@@ -233,6 +248,7 @@
 "Show lyrics" = "Afficher les paroles";
 "Show music on the lock screen" = "Afficher la musique sur l’écran verrouillé";
 "Show on all displays" = "Afficher sur tous les écrans";
+"Show What Sessions Are Doing" = "Afficher l’activité des sessions";
 "Skip" = "Passer";
 "Snap windows by dragging them to the notch" = "Ancrer les fenêtres en les glissant vers l’encoche";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "L’ancrage et l’affichage du volume nécessitent l’autorisation Accessibilité. La luminosité et l’écran verrouillé utilisent des parties de macOS qu’Apple peut modifier à tout moment. Les paroles envoient le titre et l’artiste à lrclib.net.";
@@ -246,6 +262,7 @@
 "Stop Answering Here" = "Ne plus répondre ici";
 "Stop Tracking" = "Arrêter le suivi";
 "Storage" = "Stockage";
+"Sunset" = "Couchant";
 "Switch on by the clock" = "Activer selon l’heure";
 "System" = "Système";
 "Take a Break" = "Faire une pause";
@@ -274,6 +291,7 @@
 "Turn On" = "Activer";
 "Turn On Camera" = "Activer la caméra";
 "Turn off display" = "Éteindre l’écran";
+"Type a command…" = "Saisissez une commande…";
 "Under a minute" = "Moins d’une minute";
 "Undo" = "Annuler";
 "Unknown" = "Inconnu";
@@ -287,6 +305,7 @@
 "Water" = "Eau";
 "Weather" = "Météo";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "Vos questions sont envoyées à OpenAI, qui facture votre compte. La clé est conservée dans votre trousseau.";
+"Working" = "En cours";
 "Workspace" = "Espace de travail";
 "You can also answer in the terminal." = "Vous pouvez aussi répondre dans le terminal.";
 "Your Jira issues" = "Vos tickets Jira";

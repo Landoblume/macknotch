@@ -182,6 +182,34 @@ private struct ReviewAccountsView: View {
 
 // MARK: Claude Code
 
+/// Sends out rings while a session needs the user, and breathes while one works.
+private struct StatusDot: View {
+    let state: AgentState
+    @State private var isPulsing = false
+    @Environment(\.animatesContent) private var animatesContent
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+
+    var body: some View {
+        let color: Color = state == .needsYou ? .orange : state == .working ? .green : .gray
+        Circle()
+            .fill(color)
+            .opacity(state == .working && isPulsing ? 0.35 : 1)
+            .background {
+                if state == .needsYou {
+                    Circle().fill(color).scaleEffect(isPulsing ? 2.6 : 1).opacity(isPulsing ? 0 : 0.7)
+                }
+            }
+            .frame(width: 8, height: 8)
+            .onAppear {
+                guard state != .done, animatesContent, !reducesMotion else { return }
+                withAnimation(
+                    state == .needsYou ? .easeOut(duration: 1.3).repeatForever(autoreverses: false)
+                        : .easeInOut(duration: 0.9).repeatForever()
+                ) { isPulsing = true }
+            }
+    }
+}
+
 struct AgentsView: View {
     let agents: AgentsStore
     let approvals: ApprovalsStore
@@ -194,7 +222,7 @@ struct AgentsView: View {
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     if agents.sessions.isEmpty {
-                        Placeholder(symbol: "terminal", text: "Claude Code sessions from the last day show up here.")
+                        Placeholder(symbol: "terminal", text: "Open Claude Code sessions show up here.")
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 6) { ForEach(agents.sessions) { row($0) } }
@@ -212,28 +240,60 @@ struct AgentsView: View {
             Button(approvals.isInstalled ? "Stop Answering Here" : "Answer Permission Prompts Here") {
                 approvals.setInstalled(!approvals.isInstalled)
             }
+            if approvals.isInstalled, !approvals.showsStatus {
+                Button("Show What Sessions Are Doing") { approvals.setInstalled(true) }
+            }
             Text(approvals.message.map { "\($0)" } ?? (approvals.isInstalled
                 ? "Claude Code's questions show up here and in the terminal."
-                : "Adds a hook to Claude Code's settings, and keeps a copy of the old ones."))
+                : "Adds hooks to Claude Code's settings, and keeps a copy of the old ones."))
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
 
     private func row(_ session: AgentSession) -> some View {
         let age = Date().timeIntervalSince(session.updatedAt)
+        // Without hooks, a log that just changed is the only sign of work.
+        let state = session.state ?? (age < 30 ? .working : .done)
         return HStack(spacing: 10) {
-            Circle().fill(age < 30 ? .green : .gray).frame(width: 8, height: 8)
+            StatusDot(state: state).id(state)
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: session.project).fontWeight(.semibold)
+                HStack(spacing: 6) {
+                    Text(verbatim: session.title ?? session.project).fontWeight(.semibold)
+                    Text(verbatim: place(session)).font(.caption).foregroundStyle(.secondary).layoutPriority(-1)
+                }
                 Text(verbatim: session.lastMessage).font(.caption).foregroundStyle(.secondary)
             }
             .lineLimit(1)
             Spacer()
-            Text(age < 30 ? "Active" : "\(durationText(age)) ago").font(.caption).foregroundStyle(.secondary)
-            Button("Show Folder") { NSWorkspace.shared.open(URL(fileURLWithPath: session.folder)) }
+            Group {
+                switch state {
+                case .needsYou: Text("Needs you").foregroundStyle(.orange)
+                case .working: Text("Working").foregroundStyle(.secondary)
+                case .done: Text("\(durationText(age)) ago").foregroundStyle(.secondary)
+                }
+            }
+            .font(.caption)
+            .fixedSize()
+            if let process = session.process {
+                Button("Go to Session") {
+                    if !SessionJump.open(process) { showFolder(session) }
+                }
+            } else {
+                Button("Show Folder") { showFolder(session) }
+            }
         }
+        .contextMenu { Button("Show Folder") { showFolder(session) } }
         .padding(8)
         .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 9))
+    }
+
+    private func showFolder(_ session: AgentSession) {
+        NSWorkspace.shared.open(URL(fileURLWithPath: session.folder))
+    }
+
+    /// The project and branch, without what the title already says.
+    private func place(_ session: AgentSession) -> String {
+        [session.title == nil ? nil : session.project, session.branch].compactMap { $0 }.joined(separator: " · ")
     }
 }
 

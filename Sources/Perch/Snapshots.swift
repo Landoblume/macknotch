@@ -24,6 +24,10 @@ enum Snapshots {
             state.isOpen = false
             approval(model)
         }
+        try scene("closed-waiting", in: folder) { model, state in
+            state.isOpen = false
+            model.agents.waiting = model.agents.sessions.filter { $0.state == .needsYou }
+        }
         try scene("closed-meeting", in: folder) { model, state in
             state.isOpen = false
             let start = Date().addingTimeInterval(4 * 60)
@@ -43,6 +47,24 @@ enum Snapshots {
         try scene("drop-files", in: folder) { _, state in state.overlay = .drop(hovered: .airDrop) }
         try scene("drop-files-shelf", in: folder) { _, state in state.overlay = .drop(hovered: .shelf) }
         try scene("snap-window", in: folder) { _, state in state.overlay = .snap(hovered: .leftHalf) }
+        try scene("hover-first", in: folder) { model, state in state.hovered = model.modules.visible.first }
+        try scene("hover-name", in: folder) { model, state in
+            model.theme.style = .ocean
+            state.hovered = .agents
+        }
+        try scene("hover-last", in: folder) { model, state in state.hovered = model.modules.visible.last }
+        for (name, query) in [("ready", ""), ("module", "ti"), ("timer", "25"), ("text", "Buy milk")] {
+            try scene("command-\(name)", in: folder) { _, state in
+                state.takesCommands = true
+                state.query = query
+            }
+        }
+        for style in Theme.Style.allCases where style != .classic {
+            try scene("theme-\(style.rawValue)", in: folder) { model, _ in
+                model.theme.style = style
+                model.coverColor = ThemeColor(red: 0.8, green: 0.25, blue: 0.85)
+            }
+        }
         for (index, module) in NotchModule.allCases.enumerated() {
             try scene(String(format: "module-%02d-%@", index + 1, module.rawValue), in: folder) { model, _ in
                 model.modules.select(module)
@@ -51,7 +73,7 @@ enum Snapshots {
         let player = LockScreenView(media: try sampleModel().media).padding(20).background(.indigo)
         try render(player, size: CGSize(width: 400, height: 144)).write(to: folder.appendingPathComponent("lock-screen.png"))
         let settings = SettingsView(model: try sampleModel()).background(Color(nsColor: .windowBackgroundColor))
-        try render(settings, size: CGSize(width: 420, height: 1500))
+        try render(settings, size: CGSize(width: 420, height: 1600))
             .write(to: folder.appendingPathComponent("settings.png"))
     }
 
@@ -79,6 +101,7 @@ enum Snapshots {
         let now = Date()
         model.modules = ModuleSelection()
         model.stripEnabled = true
+        model.theme = Theme()
 
         let fields = ["playing", "Sample Song", "Sample Artist", "Sample Album", "215000", "83", ""]
         var track = NowPlaying(
@@ -187,11 +210,23 @@ enum Snapshots {
             ),
         ]
         model.health.phone = PhoneHealth(text: "Steps: 8,234\nSleep: 7 h 10 min")
-        let log = #"{"type":"assistant","cwd":"/Users/me/sample-app","message":{"content":"All tests pass now."}}"#
-        model.agents.sessions = [0.0, 1500].compactMap {
-            AgentSession(id: "\($0)", log: log, updatedAt: now.addingTimeInterval(-$0))
+        let samples: [(String, String, String, AgentState, TimeInterval)] = [
+            ("Plan the import screen", "import-screen", "Should old files be replaced?", .needsYou, 240),
+            ("Fix the sign-in bug", "main", "Using Bash", .working, 0),
+            ("Speed up the tests", "faster-tests", "All tests pass now.", .done, 1500),
+        ]
+        model.agents.sessions = samples.compactMap { title, branch, text, state, age in
+            let log = """
+                {"aiTitle":"\(title)"}
+                {"type":"assistant","cwd":"/Users/me/sample-app","gitBranch":"\(branch)","message":{"content":"\(text)"}}
+                """
+            var session = AgentSession(id: title, log: log, updatedAt: now.addingTimeInterval(-age))
+            session?.state = state
+            session?.process = state == .done ? nil : 1
+            return session
         }
         model.approvals.isInstalled = true
+        model.approvals.showsStatus = true
         model.approvals.requests = []
         model.assistant.provider = .claude
         model.assistant.models = ClaudeCode.models
@@ -230,7 +265,8 @@ enum Snapshots {
     }
 
     private static func render(_ view: some View, size: CGSize) throws -> Data {
-        let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height))
+        let host = NSHostingView(rootView: view.frame(width: size.width, height: size.height)
+            .environment(\.animatesContent, false))
         host.frame = CGRect(origin: .zero, size: size)
         let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false

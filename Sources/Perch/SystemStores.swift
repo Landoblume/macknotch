@@ -92,34 +92,119 @@ final class DevicesStore {
     }
 }
 
-/// Claude Code sessions from the last day. Read-only.
+/// The Claude Code sessions that are open now. Read-only.
 @MainActor
 @Observable
 final class AgentsStore {
     var sessions: [AgentSession] = []
+    /// The ones that need the user, kept up to date while the notch is closed too.
+    var waiting: [AgentSession] = []
+
+    @ObservationIgnored var onWaiting: (AgentSession) -> Void = { _ in }
+    @ObservationIgnored private var isChecking = false
 
     func refresh() async {
-        sessions = await Task.detached(priority: .utility) { Self.scan() }.value
+        sessions = await Task.detached(priority: .utility) {
+            let statuses = Self.statuses()
+            var open = Self.open()
+            // A process moves to another session when the user clears or resumes, and the hooks hear of it first.
+            for status in statuses.values { if let process = status.process { open[process] = status.sessionID } }
+            let processes = Dictionary(open.map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+            return AgentSession.inOrder(Self.scan(Set(processes.keys)).compactMap { found -> AgentSession? in
+                var session = Self.withState(found, statuses)
+                if session.state == nil {
+                    // It has said that it ended, and its process is on the way out.
+                    if statuses[session.sessionID] != nil { return nil }
+                    session.process = processes[session.sessionID]
+                }
+                return session
+            })
+        }.value
     }
 
-    nonisolated private static func scan() -> [AgentSession] {
+    /// Reads only the sessions that are running, so it is cheap enough to do often.
+    func check() async {
+        guard !isChecking else { return }
+        isChecking = true
+        defer { isChecking = false }
+        let found = await Task.detached(priority: .utility) {
+            let statuses = Self.statuses()
+            return statuses.values.compactMap { status -> AgentSession? in
+                let file = URL(fileURLWithPath: status.log)
+                return AgentSession(id: file.lastPathComponent, log: logTail(file), updatedAt: status.date)
+                    .map { Self.withState($0, statuses) }
+            }
+        }.value
+        let old = Set(waiting.map(\.id))
+        let new = AgentSession.inOrder(found.filter { $0.state == .needsYou })
+        if new != waiting { waiting = new }
+        if let session = new.first(where: { !old.contains($0.id) }) { onWaiting(session) }
+    }
+
+    nonisolated private static func withState(_ session: AgentSession, _ statuses: [String: AgentStatus]) -> AgentSession {
+        var session = session
+        let status = statuses[session.sessionID]
+        session.state = status?.state(in: session)
+        session.process = session.state == nil ? nil : status?.process
+        return session
+    }
+
+    /// The last event of each running session, by session. Each file is named after a process.
+    nonisolated private static func statuses() -> [String: AgentStatus] {
+        let files = (try? FileManager.default.contentsOfDirectory(
+            at: ApprovalsStore.folder, includingPropertiesForKeys: nil
+        )) ?? []
+        var statuses: [String: AgentStatus] = [:]
+        for file in files where file.pathExtension == "status" {
+            guard let process = pid_t(file.deletingPathExtension().lastPathComponent) else { continue }
+            // Closed or crashed without a word.
+            if kill(process, 0) != 0, errno == ESRCH {
+                try? FileManager.default.removeItem(at: file)
+                continue
+            }
+            // Not from a URL's cached values, because the file is replaced again and again.
+            let date = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.modificationDate] as? Date
+            guard let date, let input = try? Data(contentsOf: file),
+                  var status = AgentStatus(hookInput: input, date: date) else { continue }
+            status.process = process
+            if let other = statuses[status.sessionID], other.date > status.date { continue }
+            statuses[status.sessionID] = status
+        }
+        return statuses
+    }
+
+    /// The session of each Claude Code process that runs, from the file that Claude Code keeps for it.
+    /// This works without the hooks.
+    nonisolated private static func open() -> [pid_t: String] {
+        let files = FileManager.default
+        let folder = files.homeDirectoryForCurrentUser.appendingPathComponent(".claude/sessions")
+        var open: [pid_t: String] = [:]
+        for file in (try? files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        where file.pathExtension == "json" {
+            guard let data = try? Data(contentsOf: file), let session = OpenSession(file: data),
+                  kill(session.process, 0) == 0 || errno != ESRCH else { continue }
+            open[session.process] = session.sessionID
+        }
+        return open
+    }
+
+    /// The logs of the given sessions. A closed session keeps its log, so the log's age says nothing.
+    nonisolated private static func scan(_ sessionIDs: Set<String>) -> [AgentSession] {
+        guard !sessionIDs.isEmpty else { return [] }
         let files = FileManager.default
         let root = files.homeDirectoryForCurrentUser.appendingPathComponent(".claude/projects")
         let folders = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
-        let logs = folders
+        return folders
             .flatMap {
                 (try? files.contentsOfDirectory(at: $0, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
             }
-            .filter { $0.pathExtension == "jsonl" }
-            .compactMap { file -> (URL, Date)? in
+            .filter { $0.pathExtension == "jsonl" && sessionIDs.contains($0.deletingPathExtension().lastPathComponent) }
+            .compactMap { file -> AgentSession? in
                 let date = try? file.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
-                return date.map { (file, $0) }
+                return AgentSession(
+                    id: file.lastPathComponent, start: logStart(file), log: logTail(file), updatedAt: date ?? Date()
+                )
             }
-            .filter { $0.1 > Date().addingTimeInterval(-24 * 3600) }
-            .sorted { $0.1 > $1.1 }
-        return logs.prefix(12).compactMap { file, date in
-            AgentSession(id: file.lastPathComponent, start: logStart(file), log: logTail(file), updatedAt: date)
-        }
     }
 }
 

@@ -9,10 +9,13 @@ import PerchCore
 final class ApprovalsStore {
     var requests: [ApprovalRequest] = []
     var isInstalled = false
+    /// False if the hooks were installed by a version that did not show what sessions are doing.
+    var showsStatus = false
     var message: String?
 
-    private static let folder = supportFolder.appendingPathComponent("approvals")
+    nonisolated static let folder = supportFolder.appendingPathComponent("approvals")
     private static let script = supportFolder.appendingPathComponent("claude-approvals.sh")
+    private static let statusScript = supportFolder.appendingPathComponent("claude-status.sh")
     /// The real file, so that a link to a dotfiles folder stays a link.
     private static var settings: URL {
         FileManager.default.homeDirectoryForCurrentUser
@@ -22,7 +25,9 @@ final class ApprovalsStore {
     @ObservationIgnored private var seen: Set<String> = []
 
     func start() {
-        isInstalled = ApprovalHook.isInstalled(in: try? Data(contentsOf: Self.settings), script: Self.script.path)
+        let settings = try? Data(contentsOf: Self.settings)
+        isInstalled = ApprovalHook.isInstalled(in: settings, script: Self.script.path)
+        showsStatus = ApprovalHook.showsStatus(in: settings, script: Self.statusScript.path)
         if isInstalled { listen() }
     }
 
@@ -30,10 +35,17 @@ final class ApprovalsStore {
         let files = FileManager.default
         do {
             let old = files.fileExists(atPath: Self.settings.path) ? try Data(contentsOf: Self.settings) : nil
-            let new = try ApprovalHook.settings(old, installing: install, script: Self.script.path)
+            let new = try ApprovalHook.settings(
+                old, installing: install, script: Self.script.path, statusScript: Self.statusScript.path
+            )
             if install {
-                try Data(ApprovalHook.script(folder: Self.folder.path).utf8).write(to: Self.script, options: .atomic)
-                try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: Self.script.path)
+                for (file, text) in [
+                    (Self.script, ApprovalHook.script(folder: Self.folder.path)),
+                    (Self.statusScript, ApprovalHook.statusScript(folder: Self.folder.path)),
+                ] {
+                    try Data(text.utf8).write(to: file, options: .atomic)
+                    try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: file.path)
+                }
             }
             // The first copy is the one from before Perch changed anything.
             let backup = Self.settings.appendingPathExtension("before-perch")
@@ -41,6 +53,7 @@ final class ApprovalsStore {
             try files.createDirectory(at: Self.settings.deletingLastPathComponent(), withIntermediateDirectories: true)
             try new.write(to: Self.settings, options: .atomic)
             isInstalled = install
+            showsStatus = install
             message = nil
             if install {
                 listen()
@@ -48,6 +61,7 @@ final class ApprovalsStore {
                 requests = []
                 try? files.removeItem(at: Self.folder)
                 try? files.removeItem(at: Self.script)
+                try? files.removeItem(at: Self.statusScript)
             }
         } catch is ApprovalHook.UnreadableSettings {
             message = localized("Claude Code's settings file could not be read, so nothing was changed.")

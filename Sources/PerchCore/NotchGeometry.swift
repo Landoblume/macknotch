@@ -34,7 +34,7 @@ public struct ScreenMetrics: Equatable, Sendable {
 }
 
 public struct NotchGeometry: Equatable, Sendable {
-    public static let openContentSize = CGSize(width: 720, height: 244)
+    public static let openContentSize = CGSize(width: 720, height: 258)
     static let fallbackNotchWidth: CGFloat = 190
     static let minimumBarHeight: CGFloat = 24
 

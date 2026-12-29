@@ -19,14 +19,15 @@
 "%lld of %lld focus sessions done" = "已完成 %lld / %lld 个专注时段";
 "%lld seconds left" = "剩余 %lld 秒";
 "1 event left" = "还有 1 个日程";
-"Active" = "活跃";
 "Add" = "添加";
 "Add a glass" = "加一杯";
 "Add a task" = "添加任务";
 "Add apps" = "添加 App";
 "Add your favorite apps" = "添加常用 App";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "在 Claude Code 的设置中添加钩子，并保留原设置的副本。";
+"Add “%@” to Tasks" = "将“%@”添加到任务";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "在 Claude Code 的设置中添加钩子，并保留原设置的副本。";
 "AirDrop" = "AirDrop";
+"Album Art" = "专辑封面";
 "All day" = "全天";
 "All done." = "全部完成。";
 "All modules are off. Turn some on in Settings." = "所有模块均已关闭。请在设置中打开。";
@@ -37,6 +38,7 @@
 "Archive" = "归档";
 "Ask" = "提问";
 "Ask anything" = "随便问";
+"Ask the assistant “%@”" = "询问助手“%@”";
 "Assistant" = "助手";
 "Battery" = "电池";
 "Battery not reported" = "无电量信息";
@@ -51,6 +53,7 @@
 "Breathe out" = "呼气";
 "Calendar" = "日历";
 "Cancel" = "取消";
+"Candy" = "糖果";
 "Case" = "充电盒";
 "Center third" = "中间三分之一";
 "Chat" = "对话";
@@ -62,9 +65,11 @@
 "Choose a city" = "选择城市";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "选择 iPhone 快捷指令存储到 iCloud 云盘的文本文件。";
 "City" = "城市";
+"Classic" = "经典";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code 没有回答。";
-"Claude Code sessions from the last day show up here." = "最近一天的 Claude Code 会话会显示在这里。";
+"Open Claude Code sessions show up here." = "打开的 Claude Code 会话会显示在这里。";
+"Claude Code sessions waiting for you: %lld" = "等待你的 Claude Code 会话：%lld";
 "Claude Code waits for your answer in %@" = "Claude Code 正在 %@ 中等待你的回答";
 "Claude Code was not found on this Mac." = "在这台 Mac 上未找到 Claude Code。";
 "Claude Code's questions show up here and in the terminal." = "Claude Code 的提问会显示在这里和终端中。";
@@ -75,6 +80,8 @@
 "Close Window" = "关闭窗口";
 "Cloudy" = "阴";
 "Code Reviews" = "代码审查";
+"Color" = "颜色";
+"Color Theme" = "颜色主题";
 "Complete %@" = "完成 %@";
 "Connect" = "连接";
 "Connect Calendar" = "连接日历";
@@ -85,6 +92,7 @@
 "Copy" = "拷贝";
 "Copy again" = "再次拷贝";
 "Could not change this: %@" = "无法更改：%@";
+"Custom" = "自定义";
 "Cut" = "剪切";
 "Dark mode" = "深色模式";
 "Dashboard" = "仪表盘";
@@ -108,7 +116,9 @@
 "Focus" = "专注";
 "Focus %lld min" = "专注 %lld 分钟";
 "Focus Timer" = "专注计时器";
+"Focus for %@ minutes" = "专注 %@ 分钟";
 "Fog" = "雾";
+"Forest" = "森林";
 "French" = "法语";
 "From" = "从";
 "General" = "通用";
@@ -117,6 +127,8 @@
 "Get Ollama" = "获取 Ollama";
 "Get Version %@" = "获取版本 %@";
 "Give the token read access only. It is kept in your keychain." = "只给令牌读取权限。它保存在你的钥匙串中。";
+"Go to Session" = "前往会话";
+"Grape" = "葡萄";
 "Health" = "健康";
 "Humidity %lld%%  Wind %lld %@" = "湿度 %lld%%  风速 %lld %@";
 "In %@ days" = "%@ 天后";
@@ -156,6 +168,7 @@
 "Move" = "动一动";
 "Muted" = "已静音";
 "Name" = "名称";
+"Needs you" = "需要你处理";
 "New Note" = "新建备忘录";
 "New Profile" = "新建配置";
 "New chat" = "新对话";
@@ -175,6 +188,7 @@
 "Notifications" = "通知";
 "Now" = "现在";
 "Now playing" = "正在播放";
+"Ocean" = "海洋";
 "Open System Settings" = "打开系统设置";
 "Open at login" = "登录时打开";
 "Open in a window" = "在窗口中打开";
@@ -214,6 +228,7 @@
 "Right half" = "右半边";
 "Right third" = "右侧三分之一";
 "Same as macOS" = "与 macOS 相同";
+"Save “%@” as a note" = "将“%@”存为笔记";
 "Screen Time" = "屏幕使用时间";
 "See and add your Reminders." = "查看并添加提醒事项。";
 "See how long you use each app. This stays on your Mac." = "查看每个 App 的使用时长。数据只留在你的 Mac 上。";
@@ -233,6 +248,7 @@
 "Show lyrics" = "显示歌词";
 "Show music on the lock screen" = "在锁定屏幕上显示音乐";
 "Show on all displays" = "在所有显示器上显示";
+"Show What Sessions Are Doing" = "显示会话状态";
 "Skip" = "跳过";
 "Snap windows by dragging them to the notch" = "将窗口拖到刘海处进行排列";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "窗口排列和音量显示需要辅助功能权限。亮度和锁定屏幕使用了 Apple 随时可能更改的 macOS 功能。歌词功能会将歌名和歌手发送至 lrclib.net。";
@@ -246,6 +262,7 @@
 "Stop Answering Here" = "不再在此处理";
 "Stop Tracking" = "停止记录";
 "Storage" = "储存空间";
+"Sunset" = "日落";
 "Switch on by the clock" = "按时间自动启用";
 "System" = "系统";
 "Take a Break" = "休息一下";
@@ -274,6 +291,7 @@
 "Turn On" = "打开";
 "Turn On Camera" = "打开摄像头";
 "Turn off display" = "关闭显示器";
+"Type a command…" = "输入命令…";
 "Under a minute" = "不到一分钟";
 "Undo" = "撤销";
 "Unknown" = "未知";
@@ -287,6 +305,7 @@
 "Water" = "喝水";
 "Weather" = "天气";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "你的提问会发送给 OpenAI，并由其向你的账户收费。密钥保存在你的钥匙串中。";
+"Working" = "工作中";
 "Workspace" = "工作区";
 "You can also answer in the terminal." = "你也可以在终端中回答。";
 "Your Jira issues" = "你的 Jira 事务";

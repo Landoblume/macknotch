@@ -32,6 +32,7 @@ final class NotchController {
         container.addSubview(content)
         panel.contentView = container
         panel.onCancel = { [weak self] in self?.close() }
+        state.close = { [weak self] in self?.close() }
 
         container.onPointerEntered = { [weak self] in self?.startWatchingPointer() }
         container.onFilesOver = { [weak self] in self?.filesMoved() }
@@ -57,20 +58,30 @@ final class NotchController {
 
     // MARK: Opening and closing
 
-    /// Opens and stays open until toggled again, for the keyboard shortcut.
+    /// For the keyboard shortcut. Goes to the command bar, also if the pointer opened the notch or
+    /// another app has the keyboard, and closes the notch if the user is already there.
     func toggle() {
-        if state.isOpen {
+        if state.isOpen, state.takesCommands, panel.isKeyWindow {
             close()
         } else {
             state.isPinned = true
+            state.takesCommands = true
             show(.open)
+            panel.startTyping()
+            model.prepareCommands()
         }
     }
 
     func close() {
+        panel.stopTyping()
         state.isPinned = false
         show(.closed)
         machine.dismiss()
+    }
+
+    /// Closes the notch for another of the app's windows.
+    func makeRoom() {
+        if state.isOpen { close() }
     }
 
     private func show(_ phase: NotchStateMachine.Phase) {
@@ -89,7 +100,12 @@ final class NotchController {
         }
         withAnimation(.spring(duration: Self.animationDuration, bounce: isOpen ? 0.15 : 0)) {
             state.isOpen = isOpen
-            if !isOpen { state.overlay = nil }
+            if !isOpen {
+                state.overlay = nil
+                state.hovered = nil
+                state.takesCommands = false
+                state.query = ""
+            }
         }
         if !isOpen { resizeForClosedState() }
     }
@@ -224,6 +240,15 @@ final class NotchManager {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.update() }
+        }
+        // A file picker, the settings, or a module in its own window. An open notch would cover it.
+        NotificationCenter.default.addObserver(
+            forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main
+        ) { [weak self] notification in
+            MainActor.assumeIsolated {
+                guard let window = notification.object as? NSWindow, !(window is NotchPanel) else { return }
+                self?.controllers.forEach { $0.makeRoom() }
+            }
         }
         update()
     }

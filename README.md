@@ -22,7 +22,7 @@ A small Mac app that turns the notch into something useful. Hover over the notch
 | Clipboard | Text you copied lately, off until you turn it on |
 | System, Bluetooth | Processor, memory, storage, and batteries |
 | Code Reviews | What waits for you on GitHub, GitLab, Bitbucket, and Jira |
-| Claude Code | Recent sessions, and permission prompts you can allow or deny |
+| Claude Code | Which sessions need you or are at work, and permission prompts you can allow or deny |
 | Assistant | Ask and translate with Claude Code, Ollama, or OpenAI |
 | Teleprompter, Mirror | Read a script or check your camera under the notch |
 
@@ -33,11 +33,14 @@ Also:
 - **Live activities** at the sides of the closed notch: music, timer, next event, volume,
   and Claude Code waiting for an answer.
 - **⌃⌥N** opens and closes the notch from any app. Escape closes it too.
+- **Command bar:** after ⌃⌥N, just type. Go to a module or a Claude Code session, start a timer (`25`),
+  add a task or a note, flip a quick toggle, or ask the assistant. Arrow keys choose, Return runs.
 - **Profiles** show different modules at different times of day.
 - **Volume and brightness** can show in the notch in place of the macOS display. Off by default.
 - **Lock screen music.** Off by default.
 - **Languages:** English, Chinese, Dutch, French, German, Italian, Japanese, Korean, Polish,
   Portuguese, and Spanish.
+- **Color themes:** pick one in Settings, choose your own color, or let it follow the album art.
 - Any module can open in its own window, and any module can be turned off.
 
 It also works on Macs and displays without a notch.
@@ -70,9 +73,12 @@ are left out.
 ## Claude Code
 
 - **Permission prompts:** open the Claude Code module and click **Answer Permission Prompts Here**.
-  This adds a hook to `~/.claude/settings.json`, and keeps a copy of the old file beside it.
+  This adds hooks to `~/.claude/settings.json`, and keeps a copy of the old file beside it.
   Sessions that are already open may need a restart. The prompt still shows in the terminal, and
-  the first answer counts. The button also removes the hook.
+  the first answer counts. The button also removes the hooks.
+- **Sessions:** the same hooks show which sessions need you, are working, or are done, and the
+  closed notch counts the ones that asked you something. **Go to Session** brings up its terminal. A session shows up after its next event.
+  If you turned the prompts on in version 0.1.0, click **Show What Sessions Are Doing** once.
 - **Assistant:** uses the Claude Code you are already signed in to, so it counts toward your
   Claude plan. Pick a session to ask with what it knows. The session itself is not changed, and
   the assistant cannot run commands or edit files.

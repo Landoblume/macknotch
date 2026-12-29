@@ -43,11 +43,11 @@ case "hover":
     for y in stride(from: 200.0, through: 8.0, by: -16.0) { mouse(.mouseMoved, CGPoint(x: screen.midX, y: y)) }
 case "modules":
     // The icons are 34 points apart, starting at the left edge of the 720-point notch.
-    for index in 0..<20 { click(CGPoint(x: screen.midX - 330 + Double(index) * 34, y: 41)) }
+    for index in 0..<20 { click(CGPoint(x: screen.midX - 330 + Double(index) * 34, y: 55)) }
 case "note":
     // The New Note button, then the middle of the editor.
-    click(CGPoint(x: screen.midX, y: 180))
-    click(CGPoint(x: screen.midX + 80, y: 150))
+    click(CGPoint(x: screen.midX, y: 194))
+    click(CGPoint(x: screen.midX + 80, y: 164))
     let text = Array("Typed in the notch".utf16)
     for isDown in [true, false] {
         let event = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: isDown)

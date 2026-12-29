@@ -19,14 +19,15 @@
 "%lld of %lld focus sessions done" = "%lld sessioni su %lld completate";
 "%lld seconds left" = "%lld secondi rimasti";
 "1 event left" = "1 evento rimasto";
-"Active" = "Attiva";
 "Add" = "Aggiungi";
 "Add a glass" = "Aggiungi un bicchiere";
 "Add a task" = "Aggiungi un’attività";
 "Add apps" = "Aggiungi app";
 "Add your favorite apps" = "Aggiungi le tue app preferite";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Aggiunge un hook alle impostazioni di Claude Code e conserva una copia delle precedenti.";
+"Add “%@” to Tasks" = "Aggiungi “%@” alle attività";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Aggiunge degli hook alle impostazioni di Claude Code e conserva una copia delle precedenti.";
 "AirDrop" = "AirDrop";
+"Album Art" = "Copertina";
 "All day" = "Tutto il giorno";
 "All done." = "Tutto fatto.";
 "All modules are off. Turn some on in Settings." = "Tutti i moduli sono disattivati. Attivane alcuni nelle impostazioni.";
@@ -37,6 +38,7 @@
 "Archive" = "Archivio";
 "Ask" = "Chiedi";
 "Ask anything" = "Chiedi qualsiasi cosa";
+"Ask the assistant “%@”" = "Chiedi all’assistente: “%@”";
 "Assistant" = "Assistente";
 "Battery" = "Batteria";
 "Battery not reported" = "Batteria non disponibile";
@@ -51,6 +53,7 @@
 "Breathe out" = "Espira";
 "Calendar" = "Calendario";
 "Cancel" = "Annulla";
+"Candy" = "Caramella";
 "Case" = "Custodia";
 "Center third" = "Terzo centrale";
 "Chat" = "Chat";
@@ -62,9 +65,11 @@
 "Choose a city" = "Scegli una città";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "Scegli il file di testo che il comando rapido dell’iPhone salva in iCloud Drive.";
 "City" = "Città";
+"Classic" = "Classico";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code non ha risposto.";
-"Claude Code sessions from the last day show up here." = "Qui appaiono le sessioni di Claude Code dell’ultimo giorno.";
+"Open Claude Code sessions show up here." = "Qui appaiono le sessioni aperte di Claude Code.";
+"Claude Code sessions waiting for you: %lld" = "Sessioni di Claude Code che ti aspettano: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code attende la tua risposta in %@";
 "Claude Code was not found on this Mac." = "Claude Code non è stato trovato su questo Mac.";
 "Claude Code's questions show up here and in the terminal." = "Le domande di Claude Code appaiono qui e nel terminale.";
@@ -75,6 +80,8 @@
 "Close Window" = "Chiudi finestra";
 "Cloudy" = "Nuvoloso";
 "Code Reviews" = "Revisioni del codice";
+"Color" = "Colore";
+"Color Theme" = "Tema colore";
 "Complete %@" = "Completa %@";
 "Connect" = "Connetti";
 "Connect Calendar" = "Connetti calendario";
@@ -85,6 +92,7 @@
 "Copy" = "Copia";
 "Copy again" = "Copia di nuovo";
 "Could not change this: %@" = "Impossibile modificare: %@";
+"Custom" = "Su misura";
 "Cut" = "Taglia";
 "Dark mode" = "Modalità scura";
 "Dashboard" = "Panoramica";
@@ -108,7 +116,9 @@
 "Focus" = "Concentrazione";
 "Focus %lld min" = "Concentrazione %lld min";
 "Focus Timer" = "Timer";
+"Focus for %@ minutes" = "Concentrati per %@ minuti";
 "Fog" = "Nebbia";
+"Forest" = "Foresta";
 "French" = "Francese";
 "From" = "Dalle";
 "General" = "Generali";
@@ -117,6 +127,8 @@
 "Get Ollama" = "Ottieni Ollama";
 "Get Version %@" = "Ottieni la versione %@";
 "Give the token read access only. It is kept in your keychain." = "Concedi al token solo l’accesso in lettura. È conservato nel portachiavi.";
+"Go to Session" = "Vai alla sessione";
+"Grape" = "Uva";
 "Health" = "Salute";
 "Humidity %lld%%  Wind %lld %@" = "Umidità %lld%%  Vento %lld %@";
 "In %@ days" = "Tra %@ giorni";
@@ -156,6 +168,7 @@
 "Move" = "Muoviti";
 "Muted" = "Muto";
 "Name" = "Nome";
+"Needs you" = "Ha bisogno di te";
 "New Note" = "Nuova nota";
 "New Profile" = "Nuovo profilo";
 "New chat" = "Nuova chat";
@@ -175,6 +188,7 @@
 "Notifications" = "Notifiche";
 "Now" = "Ora";
 "Now playing" = "In riproduzione";
+"Ocean" = "Oceano";
 "Open System Settings" = "Apri Impostazioni di Sistema";
 "Open at login" = "Apri al login";
 "Open in a window" = "Apri in una finestra";
@@ -214,6 +228,7 @@
 "Right half" = "Metà destra";
 "Right third" = "Terzo destro";
 "Same as macOS" = "Come macOS";
+"Save “%@” as a note" = "Salva “%@” come nota";
 "Screen Time" = "Tempo di utilizzo";
 "See and add your Reminders." = "Vedi e aggiungi i tuoi promemoria.";
 "See how long you use each app. This stays on your Mac." = "Vedi per quanto usi ogni app. Resta sul tuo Mac.";
@@ -233,6 +248,7 @@
 "Show lyrics" = "Mostra il testo";
 "Show music on the lock screen" = "Mostra la musica nella schermata di blocco";
 "Show on all displays" = "Mostra su tutti i monitor";
+"Show What Sessions Are Doing" = "Mostra cosa fanno le sessioni";
 "Skip" = "Salta";
 "Snap windows by dragging them to the notch" = "Affianca le finestre trascinandole sul notch";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "L’affiancamento e l’indicatore del volume richiedono il permesso Accessibilità. Luminosità e schermata di blocco usano parti di macOS che Apple può cambiare in qualsiasi momento. I testi inviano titolo e artista a lrclib.net.";
@@ -246,6 +262,7 @@
 "Stop Answering Here" = "Non rispondere più qui";
 "Stop Tracking" = "Interrompi monitoraggio";
 "Storage" = "Spazio";
+"Sunset" = "Tramonto";
 "Switch on by the clock" = "Attiva in base all’orario";
 "System" = "Sistema";
 "Take a Break" = "Fai una pausa";
@@ -274,6 +291,7 @@
 "Turn On" = "Attiva";
 "Turn On Camera" = "Attiva fotocamera";
 "Turn off display" = "Spegni il monitor";
+"Type a command…" = "Scrivi un comando…";
 "Under a minute" = "Meno di un minuto";
 "Undo" = "Annulla";
 "Unknown" = "Sconosciuto";
@@ -287,6 +305,7 @@
 "Water" = "Acqua";
 "Weather" = "Meteo";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "Le domande vengono inviate a OpenAI, che le addebita al tuo account. La chiave è conservata nel portachiavi.";
+"Working" = "Al lavoro";
 "Workspace" = "Area di lavoro";
 "You can also answer in the terminal." = "Puoi rispondere anche nel terminale.";
 "Your Jira issues" = "I tuoi ticket Jira";

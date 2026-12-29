@@ -83,6 +83,22 @@ public struct ApprovalRequest: Equatable, Identifiable, Sendable {
 /// Adds and removes the hook in Claude Code's own settings file, and leaves the rest of it alone.
 public enum ApprovalHook {
     public static let timeout = 300
+    /// What tells whether a session is at work, is done, or has ended.
+    static let statusEvents = ["UserPromptSubmit", "Stop", "SessionEnd"]
+
+    /// Keeps the last event of each session in a file named after its process. Prints nothing,
+    /// because Claude would read it.
+    public static func statusScript(folder: String) -> String {
+        """
+        #!/bin/sh
+        # Installed by Perch. Tells the notch what each Claude Code session is doing.
+        dir=\(quoted(folder))
+        pid=$(cat "$dir/pid" 2>/dev/null) && kill -0 "$pid" 2>/dev/null || exit 0
+        umask 077
+        cat > "$dir/$PPID.$$" && mv "$dir/$PPID.$$" "$dir/$PPID.status"
+        exit 0
+        """ + "\n"
+    }
 
     /// Waits for an answer from Perch. If Perch is not running, is closed, or gives no answer,
     /// it prints nothing, and Claude Code's usual prompt decides.
@@ -97,7 +113,9 @@ public enum ApprovalHook {
         id="$$-$(date +%s)"
         trap 'rm -f "$dir/$id.tmp" "$dir/$id.request" "$dir/$id.answer"' EXIT
         trap 'exit 0' HUP INT TERM
-        cat > "$dir/$id.tmp" && mv "$dir/$id.tmp" "$dir/$id.request" || exit 0
+        cat > "$dir/$id.tmp" || exit 0
+        cp "$dir/$id.tmp" "$dir/$PPID.$$" && mv "$dir/$PPID.$$" "$dir/$PPID.status"
+        mv "$dir/$id.tmp" "$dir/$id.request" || exit 0
         tries=0
         while [ "$tries" -lt \((timeout - 10) * 4) ]; do
             if [ -f "$dir/$id.answer" ]; then cat "$dir/$id.answer"; exit 0; fi
@@ -116,23 +134,43 @@ public enum ApprovalHook {
     public struct UnreadableSettings: Error {}
 
     public static func isInstalled(in settings: Data?, script path: String) -> Bool {
+        isInstalled(in: settings, events: ["PermissionRequest"], path)
+    }
+
+    /// False for hooks from before Perch showed what sessions are doing.
+    public static func showsStatus(in settings: Data?, script path: String) -> Bool {
+        isInstalled(in: settings, events: statusEvents, path)
+    }
+
+    private static func isInstalled(in settings: Data?, events: [String], _ path: String) -> Bool {
         guard let root = try? object(settings) else { return false }
-        return entries(root).contains { uses($0, path) }
+        return events.allSatisfy { entries(root, $0).contains { uses($0, path) } }
     }
 
     /// `settings` is nil when the file does not exist. Throws rather than replace a file it cannot read.
-    public static func settings(_ settings: Data?, installing: Bool, script path: String) throws -> Data {
+    public static func settings(
+        _ settings: Data?, installing: Bool, script path: String, statusScript: String
+    ) throws -> Data {
         var root = try object(settings)
         if let hooks = root["hooks"], !(hooks is [String: Any]) { throw UnreadableSettings() }
         var hooks = root["hooks"] as? [String: Any] ?? [:]
-        if let current = hooks["PermissionRequest"], !(current is [[String: Any]]) { throw UnreadableSettings() }
-        var list = entries(root).filter { !uses($0, path) }
-        if installing {
-            list.append(["matcher": "*", "hooks": [
-                ["type": "command", "command": quoted(path), "timeout": timeout] as [String: Any],
-            ]])
+        func set(_ event: String, _ path: String, timeout: Int, matcher: String? = nil) throws {
+            if let current = hooks[event], !(current is [[String: Any]]) { throw UnreadableSettings() }
+            let old = entries(root, event)
+            var list = old.filter { !uses($0, path) }
+            if installing {
+                var entry: [String: Any] = ["hooks": [
+                    ["type": "command", "command": quoted(path), "timeout": timeout] as [String: Any],
+                ]]
+                entry["matcher"] = matcher
+                list.append(entry)
+            } else if list.count == old.count {
+                return
+            }
+            hooks[event] = list.isEmpty ? nil : list
         }
-        hooks["PermissionRequest"] = list.isEmpty ? nil : list
+        try set("PermissionRequest", path, timeout: timeout, matcher: "*")
+        for event in statusEvents { try set(event, statusScript, timeout: 5) }
         root["hooks"] = hooks.isEmpty ? nil : hooks
         return try JSONSerialization.data(
             withJSONObject: root, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
@@ -147,8 +185,8 @@ public enum ApprovalHook {
         return root
     }
 
-    private static func entries(_ root: [String: Any]) -> [[String: Any]] {
-        (root["hooks"] as? [String: Any])?["PermissionRequest"] as? [[String: Any]] ?? []
+    private static func entries(_ root: [String: Any], _ event: String) -> [[String: Any]] {
+        (root["hooks"] as? [String: Any])?[event] as? [[String: Any]] ?? []
     }
 
     private static func uses(_ entry: [String: Any], _ path: String) -> Bool {

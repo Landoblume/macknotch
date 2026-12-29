@@ -19,14 +19,15 @@
 "%lld of %lld focus sessions done" = "%lld van %lld focussessies klaar";
 "%lld seconds left" = "Nog %lld seconden";
 "1 event left" = "Nog 1 activiteit";
-"Active" = "Actief";
 "Add" = "Voeg toe";
 "Add a glass" = "Glas toevoegen";
 "Add a task" = "Taak toevoegen";
 "Add apps" = "Apps toevoegen";
 "Add your favorite apps" = "Voeg je favoriete apps toe";
-"Adds a hook to Claude Code's settings, and keeps a copy of the old ones." = "Voegt een hook toe aan de instellingen van Claude Code en bewaart een kopie van de oude.";
+"Add “%@” to Tasks" = "‘%@’ toevoegen aan taken";
+"Adds hooks to Claude Code's settings, and keeps a copy of the old ones." = "Voegt hooks toe aan de instellingen van Claude Code en bewaart een kopie van de oude.";
 "AirDrop" = "AirDrop";
+"Album Art" = "Albumhoes";
 "All day" = "Hele dag";
 "All done." = "Alles gedaan.";
 "All modules are off. Turn some on in Settings." = "Alle modules staan uit. Zet er een paar aan in Instellingen.";
@@ -37,6 +38,7 @@
 "Archive" = "Archief";
 "Ask" = "Vraag";
 "Ask anything" = "Vraag maar raak";
+"Ask the assistant “%@”" = "Vraag de assistent: ‘%@’";
 "Assistant" = "Assistent";
 "Battery" = "Batterij";
 "Battery not reported" = "Batterij onbekend";
@@ -51,6 +53,7 @@
 "Breathe out" = "Adem uit";
 "Calendar" = "Agenda";
 "Cancel" = "Annuleer";
+"Candy" = "Snoep";
 "Case" = "Oplaadcase";
 "Center third" = "Middelste derde";
 "Chat" = "Chat";
@@ -62,9 +65,11 @@
 "Choose a city" = "Kies een stad";
 "Choose the text file that your iPhone shortcut saves to iCloud Drive." = "Kies het tekstbestand dat je iPhone-opdracht in iCloud Drive bewaart.";
 "City" = "Stad";
+"Classic" = "Klassiek";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code gaf geen antwoord.";
-"Claude Code sessions from the last day show up here." = "Claude Code-sessies van de afgelopen dag verschijnen hier.";
+"Open Claude Code sessions show up here." = "Geopende Claude Code-sessies verschijnen hier.";
+"Claude Code sessions waiting for you: %lld" = "Claude Code-sessies die op je wachten: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code wacht op je antwoord in %@";
 "Claude Code was not found on this Mac." = "Claude Code is niet gevonden op deze Mac.";
 "Claude Code's questions show up here and in the terminal." = "Vragen van Claude Code verschijnen hier en in de terminal.";
@@ -75,6 +80,8 @@
 "Close Window" = "Sluit venster";
 "Cloudy" = "Bewolkt";
 "Code Reviews" = "Codereviews";
+"Color" = "Kleur";
+"Color Theme" = "Kleurthema";
 "Complete %@" = "Voltooi %@";
 "Connect" = "Verbind";
 "Connect Calendar" = "Verbind agenda";
@@ -85,6 +92,7 @@
 "Copy" = "Kopieer";
 "Copy again" = "Kopieer opnieuw";
 "Could not change this: %@" = "Wijzigen is niet gelukt: %@";
+"Custom" = "Eigen";
 "Cut" = "Knip";
 "Dark mode" = "Donkere modus";
 "Dashboard" = "Overzicht";
@@ -108,7 +116,9 @@
 "Focus" = "Focus";
 "Focus %lld min" = "Focus %lld min";
 "Focus Timer" = "Focustimer";
+"Focus for %@ minutes" = "%@ minuten focussen";
 "Fog" = "Mist";
+"Forest" = "Bos";
 "French" = "Frans";
 "From" = "Van";
 "General" = "Algemeen";
@@ -117,6 +127,8 @@
 "Get Ollama" = "Download Ollama";
 "Get Version %@" = "Download versie %@";
 "Give the token read access only. It is kept in your keychain." = "Geef het token alleen leestoegang. Het wordt in je sleutelhanger bewaard.";
+"Go to Session" = "Naar sessie";
+"Grape" = "Druif";
 "Health" = "Gezondheid";
 "Humidity %lld%%  Wind %lld %@" = "Vochtigheid %lld%%  Wind %lld %@";
 "In %@ days" = "Over %@ dagen";
@@ -156,6 +168,7 @@
 "Move" = "Beweeg";
 "Muted" = "Gedempt";
 "Name" = "Naam";
+"Needs you" = "Heeft je nodig";
 "New Note" = "Nieuwe notitie";
 "New Profile" = "Nieuw profiel";
 "New chat" = "Nieuwe chat";
@@ -175,6 +188,7 @@
 "Notifications" = "Meldingen";
 "Now" = "Nu";
 "Now playing" = "Speelt nu";
+"Ocean" = "Oceaan";
 "Open System Settings" = "Open Systeeminstellingen";
 "Open at login" = "Open bij inloggen";
 "Open in a window" = "Open in een venster";
@@ -214,6 +228,7 @@
 "Right half" = "Rechterhelft";
 "Right third" = "Rechter derde";
 "Same as macOS" = "Zelfde als macOS";
+"Save “%@” as a note" = "‘%@’ bewaren als notitie";
 "Screen Time" = "Schermtijd";
 "See and add your Reminders." = "Bekijk herinneringen en voeg ze toe.";
 "See how long you use each app. This stays on your Mac." = "Zie hoelang je elke app gebruikt. Dit blijft op je Mac.";
@@ -233,6 +248,7 @@
 "Show lyrics" = "Toon songtekst";
 "Show music on the lock screen" = "Toon muziek op het toegangsscherm";
 "Show on all displays" = "Toon op alle beeldschermen";
+"Show What Sessions Are Doing" = "Toon wat sessies doen";
 "Skip" = "Sla over";
 "Snap windows by dragging them to the notch" = "Schik vensters door ze naar de notch te slepen";
 "Snapping and the volume display need Accessibility permission. Brightness and the lock screen use parts of macOS that Apple can change at any time. Lyrics send the song's title and artist to lrclib.net." = "Vensters schikken en de volumeweergave vereisen toestemming voor Toegankelijkheid. Helderheid en het toegangsscherm gebruiken delen van macOS die Apple altijd kan wijzigen. Songteksten sturen titel en artiest naar lrclib.net.";
@@ -246,6 +262,7 @@
 "Stop Answering Here" = "Niet meer hier beantwoorden";
 "Stop Tracking" = "Stop bijhouden";
 "Storage" = "Opslag";
+"Sunset" = "Avondrood";
 "Switch on by the clock" = "Schakel in op tijd";
 "System" = "Systeem";
 "Take a Break" = "Neem pauze";
@@ -274,6 +291,7 @@
 "Turn On" = "Zet aan";
 "Turn On Camera" = "Zet camera aan";
 "Turn off display" = "Zet beeldscherm uit";
+"Type a command…" = "Typ een opdracht…";
 "Under a minute" = "Minder dan een minuut";
 "Undo" = "Herstel";
 "Unknown" = "Onbekend";
@@ -287,6 +305,7 @@
 "Water" = "Water";
 "Weather" = "Weer";
 "What you ask goes to OpenAI, which bills your account. The key is kept in your keychain." = "Wat je vraagt gaat naar OpenAI, dat je account belast. De sleutel wordt in je sleutelhanger bewaard.";
+"Working" = "Bezig";
 "Workspace" = "Workspace";
 "You can also answer in the terminal." = "Je kunt ook in de terminal antwoorden.";
 "Your Jira issues" = "Jouw Jira-issues";
