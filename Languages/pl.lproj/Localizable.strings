@@ -68,7 +68,7 @@
 "Classic" = "Klasyczny";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code nie odpowiedział.";
-"Claude Code sessions from the last day show up here." = "Tu pojawiają się sesje Claude Code z ostatniej doby.";
+"Open Claude Code sessions show up here." = "Tu pojawiają się otwarte sesje Claude Code.";
 "Claude Code sessions waiting for you: %lld" = "Sesje Claude Code, które na ciebie czekają: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code czeka na odpowiedź w %@";
 "Claude Code was not found on this Mac." = "Nie znaleziono Claude Code na tym Macu.";

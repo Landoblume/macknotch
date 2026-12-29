@@ -222,7 +222,7 @@ struct AgentsView: View {
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     if agents.sessions.isEmpty {
-                        Placeholder(symbol: "terminal", text: "Claude Code sessions from the last day show up here.")
+                        Placeholder(symbol: "terminal", text: "Open Claude Code sessions show up here.")
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 6) { ForEach(agents.sessions) { row($0) } }

@@ -68,7 +68,7 @@
 "Classic" = "经典";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code 没有回答。";
-"Claude Code sessions from the last day show up here." = "最近一天的 Claude Code 会话会显示在这里。";
+"Open Claude Code sessions show up here." = "打开的 Claude Code 会话会显示在这里。";
 "Claude Code sessions waiting for you: %lld" = "等待你的 Claude Code 会话：%lld";
 "Claude Code waits for your answer in %@" = "Claude Code 正在 %@ 中等待你的回答";
 "Claude Code was not found on this Mac." = "在这台 Mac 上未找到 Claude Code。";

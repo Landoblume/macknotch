@@ -54,3 +54,18 @@ public struct AgentStatus: Equatable, Sendable {
         }
     }
 }
+
+/// A session that Claude Code has open, from the file that it keeps for each of its processes.
+public struct OpenSession: Equatable, Sendable {
+    public var process: Int32
+    public var sessionID: String
+
+    public init?(file: Data) {
+        guard let root = try? JSONSerialization.jsonObject(with: file) as? [String: Any],
+              let process = root["pid"] as? Int, let process = Int32(exactly: process), process > 0,
+              let sessionID = root["sessionId"] as? String, !sessionID.isEmpty
+        else { return nil }
+        self.process = process
+        self.sessionID = sessionID
+    }
+}

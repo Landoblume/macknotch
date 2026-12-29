@@ -68,7 +68,7 @@
 "Classic" = "クラシック";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Codeから応答がありませんでした。";
-"Claude Code sessions from the last day show up here." = "過去1日のClaude Codeセッションがここに表示されます。";
+"Open Claude Code sessions show up here." = "開いているClaude Codeセッションがここに表示されます。";
 "Claude Code sessions waiting for you: %lld" = "あなたを待っているClaude Codeセッション: %lld";
 "Claude Code waits for your answer in %@" = "Claude Codeが%@で回答を待っています";
 "Claude Code was not found on this Mac." = "このMacにClaude Codeが見つかりませんでした。";

@@ -34,6 +34,15 @@ final class AgentStatusTests: XCTestCase {
         XCTAssertNil(AgentStatus(hookInput: Data("{}".utf8), date: date))
     }
 
+    func testReadsAnOpenSession() {
+        let open = OpenSession(file: Data(#"{"pid":39751,"sessionId":"78ea","cwd":"/Users/me/app","status":"idle"}"#.utf8))
+        XCTAssertEqual(open?.process, 39751)
+        XCTAssertEqual(open?.sessionID, "78ea")
+        for text in ["", "{}", #"{"pid":0,"sessionId":"a"}"#, #"{"pid":7}"#, #"{"pid":"7","sessionId":"a"}"#] {
+            XCTAssertNil(OpenSession(file: Data(text.utf8)), text)
+        }
+    }
+
     func testFindsQuestions() {
         for text in ["Push it?", "**Push it?**\n", "Approve this? (yes/no)", "進めますか？"] {
             XCTAssertTrue(AgentStatus.asks(text), text)

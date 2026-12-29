@@ -92,7 +92,7 @@ final class DevicesStore {
     }
 }
 
-/// Claude Code sessions from the last day. Read-only.
+/// The Claude Code sessions that are open now. Read-only.
 @MainActor
 @Observable
 final class AgentsStore {
@@ -106,7 +106,19 @@ final class AgentsStore {
     func refresh() async {
         sessions = await Task.detached(priority: .utility) {
             let statuses = Self.statuses()
-            return AgentSession.inOrder(Self.scan().map { Self.withState($0, statuses) })
+            var open = Self.open()
+            // A process moves to another session when the user clears or resumes, and the hooks hear of it first.
+            for status in statuses.values { if let process = status.process { open[process] = status.sessionID } }
+            let processes = Dictionary(open.map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+            return AgentSession.inOrder(Self.scan(Set(processes.keys)).compactMap { found -> AgentSession? in
+                var session = Self.withState(found, statuses)
+                if session.state == nil {
+                    // It has said that it ended, and its process is on the way out.
+                    if statuses[session.sessionID] != nil { return nil }
+                    session.process = processes[session.sessionID]
+                }
+                return session
+            })
         }.value
     }
 
@@ -161,24 +173,38 @@ final class AgentsStore {
         return statuses
     }
 
-    nonisolated private static func scan() -> [AgentSession] {
+    /// The session of each Claude Code process that runs, from the file that Claude Code keeps for it.
+    /// This works without the hooks.
+    nonisolated private static func open() -> [pid_t: String] {
+        let files = FileManager.default
+        let folder = files.homeDirectoryForCurrentUser.appendingPathComponent(".claude/sessions")
+        var open: [pid_t: String] = [:]
+        for file in (try? files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        where file.pathExtension == "json" {
+            guard let data = try? Data(contentsOf: file), let session = OpenSession(file: data),
+                  kill(session.process, 0) == 0 || errno != ESRCH else { continue }
+            open[session.process] = session.sessionID
+        }
+        return open
+    }
+
+    /// The logs of the given sessions. A closed session keeps its log, so the log's age says nothing.
+    nonisolated private static func scan(_ sessionIDs: Set<String>) -> [AgentSession] {
+        guard !sessionIDs.isEmpty else { return [] }
         let files = FileManager.default
         let root = files.homeDirectoryForCurrentUser.appendingPathComponent(".claude/projects")
         let folders = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
-        let logs = folders
+        return folders
             .flatMap {
                 (try? files.contentsOfDirectory(at: $0, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
             }
-            .filter { $0.pathExtension == "jsonl" }
-            .compactMap { file -> (URL, Date)? in
+            .filter { $0.pathExtension == "jsonl" && sessionIDs.contains($0.deletingPathExtension().lastPathComponent) }
+            .compactMap { file -> AgentSession? in
                 let date = try? file.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
-                return date.map { (file, $0) }
+                return AgentSession(
+                    id: file.lastPathComponent, start: logStart(file), log: logTail(file), updatedAt: date ?? Date()
+                )
             }
-            .filter { $0.1 > Date().addingTimeInterval(-24 * 3600) }
-            .sorted { $0.1 > $1.1 }
-        return logs.prefix(12).compactMap { file, date in
-            AgentSession(id: file.lastPathComponent, start: logStart(file), log: logTail(file), updatedAt: date)
-        }
     }
 }
 

@@ -79,6 +79,11 @@ final class NotchController {
         machine.dismiss()
     }
 
+    /// Closes the notch for another of the app's windows.
+    func makeRoom() {
+        if state.isOpen { close() }
+    }
+
     private func show(_ phase: NotchStateMachine.Phase) {
         machine.set(phase)
         let isOpen = phase == .open
@@ -235,6 +240,15 @@ final class NotchManager {
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.update() }
+        }
+        // A file picker, the settings, or a module in its own window. An open notch would cover it.
+        NotificationCenter.default.addObserver(
+            forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main
+        ) { [weak self] notification in
+            MainActor.assumeIsolated {
+                guard let window = notification.object as? NSWindow, !(window is NotchPanel) else { return }
+                self?.controllers.forEach { $0.makeRoom() }
+            }
         }
         update()
     }

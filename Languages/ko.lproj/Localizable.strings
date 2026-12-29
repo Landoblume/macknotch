@@ -68,7 +68,7 @@
 "Classic" = "클래식";
 "Claude Code" = "Claude Code";
 "Claude Code gave no answer." = "Claude Code가 응답하지 않았습니다.";
-"Claude Code sessions from the last day show up here." = "지난 하루 동안의 Claude Code 세션이 여기에 표시됩니다.";
+"Open Claude Code sessions show up here." = "열려 있는 Claude Code 세션이 여기에 표시됩니다.";
 "Claude Code sessions waiting for you: %lld" = "응답을 기다리는 Claude Code 세션: %lld";
 "Claude Code waits for your answer in %@" = "Claude Code가 %@에서 답을 기다리고 있습니다";
 "Claude Code was not found on this Mac." = "이 Mac에서 Claude Code를 찾을 수 없습니다.";
